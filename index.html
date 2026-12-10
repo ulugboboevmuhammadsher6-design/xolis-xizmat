@@ -1,102 +1,138 @@
-
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Xolis Xizmat</title>
+<meta name="theme-color" content="#087a43">
+<title>Xolis Xizmat — Masjidlar va ko‘ngillilar</title>
 <style>
+:root{--green:#087a43;--dark:#183b27;--pale:#f3f8f3;--line:#dce8de}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f3f8f3;color:#183b27}
-header{background:#087a43;color:white;text-align:center;padding:28px 15px}
-.logo{font-size:48px}
-header h1{margin:8px}
-nav{display:flex;justify-content:space-around;background:white;padding:15px}
-nav a{color:#087a43;text-decoration:none;font-weight:bold}
-main{max-width:650px;margin:auto;padding:18px}
-.card{background:white;padding:18px;border-radius:14px;margin-bottom:15px;box-shadow:0 2px 8px #ddd}
-input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
-button{background:#087a43;color:white;border:0;padding:13px 18px;border-radius:8px;font-weight:bold}
-.mosque{border-bottom:1px solid #ddd;padding:12px 0}
-footer{text-align:center;padding:25px;color:#678}
+body{margin:0;font-family:Arial,sans-serif;background:var(--pale);color:var(--dark)}
+header{background:var(--green);color:#fff;padding:24px 16px;text-align:center}
+.logo{font-size:38px;margin-bottom:5px}
+header h1{font-size:25px;margin:5px 0}
+header p{margin:6px 0 0}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;background:#fff;padding:12px;position:sticky;top:0;z-index:2;box-shadow:0 2px 8px #0001}
+nav a{color:var(--green);font-weight:bold;text-decoration:none;padding:8px}
+main{max-width:760px;margin:18px auto;padding:0 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 2px 8px #00000008}
+h2{font-size:20px;margin:0 0 12px}
+input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #bdcdbf;border-radius:9px;font-size:16px;background:#fff}
+button{background:var(--green);color:white;border:0;border-radius:9px;padding:12px 16px;font-size:15px;font-weight:bold;margin:4px 4px 4px 0;cursor:pointer}
+button.secondary{background:#64756a}
+button.danger{background:#a33}
+.mosque{border-bottom:1px solid var(--line);padding:12px 0}
+.mosque:last-child{border:0}
+.muted{color:#617268;font-size:14px}
+.stats{display:flex;gap:12px;flex-wrap:wrap}
+.stat{background:#edf6ee;border-radius:10px;padding:12px;flex:1;min-width:120px}
+.stat strong{display:block;font-size:24px;color:var(--green)}
+.hidden{display:none}
+footer{text-align:center;padding:25px;color:#617268}
+.notice{background:#fff8df;border:1px solid #ead99c;padding:12px;border-radius:10px;font-size:14px}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">🕌</div>
-<h1>XOLIS XIZMAT</h1>
-<p>O‘zbekiston masjidlari va ko‘ngillilar xizmati</p>
+  <div class="logo">🤲</div>
+  <h1>XOLIS XIZMAT</h1>
+  <p>O‘zbekiston masjidlari va xolis xizmat ko‘ngillilari platformasi</p>
 </header>
 <nav>
-<a href="#home">Bosh sahifa</a>
-<a href="#mosques">Masjidlar</a>
-<a href="#about">Biz haqimizda</a>
+  <a href="#home">Bosh sahifa</a>
+  <a href="#mosques">Masjidlar</a>
+  <a href="#volunteers">Ko‘ngillilar</a>
+  <a href="#admin">Administrator</a>
 </nav>
 <main>
-<section class="card" id="home">
-<h2>Assalomu alaykum!</h2>
-<p>O‘zbekiston masjidlarini bir joydan toping.</p>
-</section>
-<section class="card" id="mosques">
-<h2>🕌 Masjidlarni qidirish</h2>
-<input id="search" placeholder="Masjid nomini yozing..." oninput="showMosques()">
-<select id="region" onchange="showMosques()">
-<option value="">Barcha hududlar</option>
-<option>Farg‘ona</option>
-<option>Andijon</option>
-<option>Namangan</option>
-<option>Toshkent</option>
-<option>Samarqand</option>
-<option>Buxoro</option>
-<option>Qashqadaryo</option>
-<option>Surxondaryo</option>
-<option>Jizzax</option>
-<option>Sirdaryo</option>
-<option>Navoiy</option>
-<option>Xorazm</option>
-<option>Qoraqalpog‘iston</option>
-<option>Toshkent viloyati</option>
-</select>
-<div id="list"></div>
-</section>
-<section class="card" id="about">
-<h2>Bizning maqsadimiz</h2>
-<p>O‘zbekiston masjidlari haqida ma’lumotlarni birlashtirish va ko‘ngillilar xizmatini rivojlantirish.</p>
-</section>
+  <section class="card" id="home">
+    <h2>Assalomu alaykum!</h2>
+    <p>Masjidlar obodligi va ko‘ngillilar xizmatini bir joyda birlashtiramiz.</p>
+    <div class="stats">
+      <div class="stat"><strong id="mosqueTotal">0</strong><span>Masjidlar</span></div>
+      <div class="stat"><strong id="yesTotal">0</strong><span>Hasharga kelaman</span></div>
+      <div class="stat"><strong id="noTotal">0</strong><span>Bu safar kelolmayman</span></div>
+    </div>
+  </section>
+
+  <section class="card" id="mosques">
+    <h2>🕌 Masjidlarni qidirish</h2>
+    <input id="search" placeholder="Masjid nomini yozing..." oninput="renderMosques()">
+    <select id="region" onchange="renderMosques()">
+      <option value="">Barcha hududlar</option>
+      <option>Andijon</option><option>Buxoro</option><option>Farg‘ona</option>
+      <option>Jizzax</option><option>Namangan</option><option>Navoiy</option>
+      <option>Qashqadaryo</option><option Qoraqalpog‘iston</option>
+      <option>Samarqand</option><option>Sirdaryo</option><option>Surxondaryo</option>
+      <option>Toshkent viloyati</option><option>Toshkent shahri</option><option>Xorazm</option>
+    </select>
+    <div id="mosqueList"><p class="muted">Hozircha masjidlar ro‘yxati bo‘sh. Tasdiqlangan ma’lumotlar administrator tomonidan qo‘shiladi.</p></div>
+  </section>
+
+  <section class="card" id="volunteers">
+    <h2>🤝 Ko‘ngillilar</h2>
+    <p>Masjid hashariga qatnasha olasizmi?</p>
+    <button onclick="vote('yes')">Kelaman</button>
+    <button class="secondary" onclick="vote('no')">Kelolmayman</button>
+    <p class="muted">Ovozlar soni ushbu qurilmada saqlanadi.</p>
+    <div class="stats">
+      <div class="stat"><strong id="yesCount">0</strong>Kelaman</div>
+      <div class="stat"><strong id="noCount">0</strong>Kelolmayman</div>
+    </div>
+  </section>
+
+  <section class="card" id="admin">
+    <h2>🔐 Administrator bo‘limi</h2>
+    <div class="notice">Bu boshlang‘ich namuna. Haqiqiy bosh administrator va viloyat administratorlari uchun xavfsiz server, akkauntlar va ruxsatlar keyingi bosqichda ulanadi. Bu sahifadagi ma’lumotlar hozircha faqat shu qurilmada saqlanadi.</div>
+    <p class="muted">Sinov uchun masjid yozuvini shu qurilmaga qo‘shish:</p>
+    <input id="mName" placeholder="Masjid nomi">
+    <select id="mRegion">
+      <option value="">Viloyatni tanlang</option>
+      <option>Andijon</option><option>Buxoro</option><option>Farg‘ona</option>
+      <option>Jizzax</option><option>Namangan</option><option>Navoiy</option>
+      <option>Qashqadaryo</option><option>Qoraqalpog‘iston</option>
+      <option>Samarqand</option><option>Sirdaryo</option><option>Surxondaryo</option>
+      <option>Toshkent viloyati</option><option>Toshkent shahri</option><option>Xorazm</option>
+    </select>
+    <input id="mDistrict" placeholder="Tuman">
+    <input id="mAddress" placeholder="Manzil (ixtiyoriy)">
+    <button onclick="addMosque()">Masjidni qo‘shish (sinov)</button>
+    <button class="secondary" onclick="clearLocal()">Sinov ma’lumotlarini tozalash</button>
+  </section>
 </main>
 <footer>© 2026 Xolis Xizmat</footer>
 <script>
-const mosques=[];
-function showMosques(){
-let q=document.getElementById('search').value.toLowerCase();
-let r=document.getElementById('region').value;
-let filtered=mosques.filter(m=>m.name.toLowerCase().includes(q)&&(!r||m.region===r));
-document.getElementById('list').innerHTML=filtered.length?
-filtered.map(m=>`<div class="mosque"><b>${m.name}</b><br>${m.region}<br>${m.address}</div>`).join(''):
-'<p>Hozircha masjidlar ro‘yxati bo‘sh.</p>';
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let mosques=get('xx_mosques',[]);
+let votes=get('xx_votes',{yes:0,no:0});
+function renderMosques(){
+ const q=document.getElementById('search').value.trim().toLowerCase();
+ const r=document.getElementById('region').value;
+ const list=mosques.filter(m=>(m.name+' '+m.district+' '+m.address).toLowerCase().includes(q)&&(!r||m.region===r));
+ document.getElementById('mosqueList').innerHTML=list.length?list.map(m=>`<div class="mosque"><strong>🕌 ${esc(m.name)}</strong><div>${esc(m.region)}${m.district?' · '+esc(m.district):''}</div><div class="muted">${esc(m.address||'Manzil kiritilmagan')}</div></div>`).join(''):'<p class="muted">Mosjid topilmadi yoki ro‘yxat hali bo‘sh.</p>';
+ document.getElementById('mosqueTotal').textContent=mosques.length;
 }
-showMosques();
-</script>
- <section id="volunteers" style="background:white;padding:20px;margin:20px;border-radius:15px;text-align:center;">
-  <h2>🤝 Ko‘ngillilar</h2>
-  <p>Masjid hashariga qatnasha olasizmi?</p>
-  <button onclick="vote('yes')" style="background:#087a43;color:white;padding:12px;border:0;border-radius:8px;">Kelaman</button>
-  <button onclick="vote('no')" style="background:#777;color:white;padding:12px;border:0;border-radius:8px;">Kelolmayman</button>
-  <p>Kelaman: <strong id="yesCount">0</strong></p>
-  <p>Kelolmayman: <strong id="noCount">0</strong></p>
-</section>
-
-<script>
-let yes = 0;
-let no = 0;
-
-function vote(answer) {
-  if (answer === 'yes') yes++;
-  else no++;
-
-  document.getElementById('yesCount').textContent = yes;
-  document.getElementById('noCount').textContent = no;
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function addMosque(){
+ const name=document.getElementById('mName').value.trim(),region=document.getElementById('mRegion').value;
+ if(!name||!region){alert('Masjid nomi va viloyatini kiriting.');return;}
+ mosques.push({name,region,district:document.getElementById('mDistrict').value.trim(),address:document.getElementById('mAddress').value.trim()});
+ save('xx_mosques',mosques);
+ ['mName','mDistrict','mAddress'].forEach(id=>document.getElementById(id).value='');
+ document.getElementById('mRegion').value='';
+ renderMosques();alert('Sinov uchun masjid qo‘shildi.');
 }
+function vote(type){votes[type]++;save('xx_votes',votes);renderVotes();}
+function renderVotes(){
+ document.getElementById('yesCount').textContent=votes.yes;
+ document.getElementById('noCount').textContent=votes.no;
+ document.getElementById('yesTotal').textContent=votes.yes;
+ document.getElementById('noTotal').textContent=votes.no;
+}
+function clearLocal(){if(confirm('Ushbu qurilmadagi sinov masjidlari va ovozlari o‘chirilsinmi?')){mosques=[];votes={yes:0,no:0};save('xx_mosques',mosques);save('xx_votes',votes);renderMosques();renderVotes();}}
+renderMosques();renderVotes();
 </script>
 </body>
 </html>
