@@ -77,5 +77,26 @@ filtered.map(m=>`<div class="mosque"><b>${m.name}</b><br>${m.region}<br>${m.addr
 }
 showMosques();
 </script>
+ <section id="volunteers" style="background:white;padding:20px;margin:20px;border-radius:15px;text-align:center;">
+  <h2>🤝 Ko‘ngillilar</h2>
+  <p>Masjid hashariga qatnasha olasizmi?</p>
+  <button onclick="vote('yes')" style="background:#087a43;color:white;padding:12px;border:0;border-radius:8px;">Kelaman</button>
+  <button onclick="vote('no')" style="background:#777;color:white;padding:12px;border:0;border-radius:8px;">Kelolmayman</button>
+  <p>Kelaman: <strong id="yesCount">0</strong></p>
+  <p>Kelolmayman: <strong id="noCount">0</strong></p>
+</section>
+
+<script>
+let yes = 0;
+let no = 0;
+
+function vote(answer) {
+  if (answer === 'yes') yes++;
+  else no++;
+
+  document.getElementById('yesCount').textContent = yes;
+  document.getElementById('noCount').textContent = no;
+}
+</script>
 </body>
 </html>
