@@ -1,9 +1,9 @@
-  "manifest.webmanifest"
+"manifest.webmanifest"
 {
   "id": "/xolis-xizmat/",
   "name": "Xolis Xizmat",
   "short_name": "Xolis Xizmat",
-  "description": "O‘zbekiston masjidlari va xolis xizmat ko‘ngillilari platformasi",
+  "description": "O‘zbekiston masjidlari, qabristonlar va xolis xizmat ko‘ngillilarini birlashtiruvchi platforma",
   "start_url": "/xolis-xizmat/",
   "scope": "/xolis-xizmat/",
   "display": "standalone",
