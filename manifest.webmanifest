@@ -1,11 +1,15 @@
   "manifest.webmanifest"
 {
+  "id": "/xolis-xizmat/",
   "name": "Xolis Xizmat",
   "short_name": "Xolis Xizmat",
   "description": "O‘zbekiston masjidlari va xolis xizmat ko‘ngillilari platformasi",
   "start_url": "/xolis-xizmat/",
   "scope": "/xolis-xizmat/",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#f3f8f3",
-  "theme_color": "#087a43"
+  "theme_color": "#087a43",
+  "dir": "ltr",
+  "lang": "uz"
 }
