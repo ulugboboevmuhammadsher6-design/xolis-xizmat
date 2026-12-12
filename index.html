@@ -118,6 +118,51 @@ $("profileBtn").onclick=()=>showPage("profile");$("bellBtn").onclick=()=>alert("
 $("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="xolis-xizmat-malumotlari.json";a.click();URL.revokeObjectURL(a.href)};
 $("resetBtn").onclick=()=>{if(confirm("Sinov ma’lumotlarini qayta tiklaysizmi?")){data=JSON.parse(JSON.stringify(initial));myVotes={};localStorage.removeItem("xolisVotes");save();render()}};
 render();
+ 
+async function loadCemeteriesGeoJSON() {
+  try {
+    const response = await fetch("./qabristonlar.geojson");
+    if (!response.ok) throw new Error("Fayl topilmadi");
+
+    const geo = await response.json();
+    const features = geo.features || [];
+
+    const imported = features.map((f, i) => {
+      const p = f.properties || {};
+      const name = p.name || p["name:uz"] ||
+                   p["name:ru"] || p.ref || "Nomsiz qabriston";
+
+      const region = p.region || p["addr:region"] ||
+                     p["addr:district"] || "";
+
+      return {
+        id: "geo-" + i,
+        name: name,
+        region: region,
+        address: p.address || name,
+        type: "cemetery"
+      };
+    });
+
+    const existing = new Set(
+      data.cemeteries.map(c => c.name.trim().toLowerCase())
+    );
+
+    const fresh = imported.filter(c =>
+      !existing.has(c.name.trim().toLowerCase())
+    );
+
+    data.cemeteries.push(...fresh);
+    render();
+
+    console.log("Yuklangan qabristonlar:", fresh.length);
+  } catch (error) {
+    console.error("Qabriston bazasi yuklanmadi:", error);
+  }
+}
+
+loadCemeteriesGeoJSON();
+
 </script>
 </body>
 </html>
