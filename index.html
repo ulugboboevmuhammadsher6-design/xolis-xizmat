@@ -861,7 +861,65 @@ try {
   });
 
   // Ovozli xabarni o'chirish
-  $("deleteVoiceBtn")?.addEventListener("click", async () => {
+  
+$("deleteVoiceBtn").addEventListener("click", async()=>{
+  if(!window.xolisAdminLoggedIn){
+    $("voiceStatus").textContent="Faqat administrator o‘chira oladi.";
+    return;
+  }
+
+  const tasdiq = confirm(
+    "Ovozli e’lonni hammadan o‘chirmoqchimisiz?"
+  );
+
+  if(!tasdiq) return;
+
+  try{
+    $("deleteVoiceBtn").disabled = true;
+    $("voiceStatus").textContent="Ovozli xabar o‘chirilmoqda...";
+
+    const oldSnap = await getDoc(voiceDoc);
+
+    if(oldSnap.exists()){
+      const oldData = oldSnap.data();
+
+      // Avval hammaga ko‘rinadigan e’lonni o‘chirish
+      await deleteDoc(voiceDoc);
+
+      // Keyin Firebase Storage'dagi audio faylni o‘chirish
+      if(oldData.storagePath){
+        try{
+          await deleteObject(
+            ref(storage, oldData.storagePath)
+          );
+        }catch(storageError){
+          console.warn("Audio faylni o‘chirishda xatolik:", storageError);
+        }
+      }
+    }
+
+    // Telefon ichidagi vaqtinchalik yozuvni ham tozalash
+    recordedBlob = null;
+
+    if($("voicePreview").src){
+      URL.revokeObjectURL($("voicePreview").src);
+    }
+
+    $("voicePreview").removeAttribute("src");
+    $("voicePreview").style.display="none";
+    $("publishVoiceBtn").disabled=true;
+
+    $("voiceStatus").textContent="Ovozli xabar o‘chirildi.";
+
+  }catch(error){
+    console.error(error);
+    $("voiceStatus").textContent=
+      "O‘chirishda xatolik yuz berdi. Qayta urinib ko‘ring.";
+  }finally{
+    $("deleteVoiceBtn").disabled=false;
+  }
+});
+
     if (!window.xolisAdminLoggedIn) {
       status("Avval administrator sifatida kiring.");
       return;
