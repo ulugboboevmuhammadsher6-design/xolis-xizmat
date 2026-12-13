@@ -774,13 +774,18 @@ try {
       $("stopVoiceBtn").disabled = false;
 
       status("Ovoz yozilmoqda...");
+} catch (error) {
+  console.error("FIREBASE STORAGE XATOSI:", error);
 
-    } catch (error) {
-      console.error(error);
-      status("Mikrofonga ruxsat berilmadi yoki xatolik yuz berdi.");
+  status(
+    "Xatolik: " +
+    (error.code || "noma'lum") +
+    " — " +
+    (error.message || "Yuklash amalga oshmadi")
+  );
+
+  $("publishVoiceBtn").disabled = false;
     }
-  });
-
   // Yozishni to'xtatish
   $("stopVoiceBtn")?.addEventListener("click", () => {
     if (recorder && recorder.state !== "inactive") {
