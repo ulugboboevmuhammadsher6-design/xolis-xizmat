@@ -895,11 +895,12 @@ $("deleteVoiceBtn").addEventListener("click", async()=>{
 } catch (error) {
   window.firebaseReady = false;
   console.error("Firebase xatosi:", error);
+
+  const voiceStatus = document.getElementById("voiceStatus");
+  if (voiceStatus) {
+    voiceStatus.textContent = "Firebase xatosi: " + error.message;
+  }
 }
-</script>
-} catch (error) {
-  window.firebaseReady = false;
-  console.error("Firebase xatosi:", error);
 }
 </script>
 
