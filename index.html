@@ -149,7 +149,32 @@ async function loadCemeteriesGeoJSON() {
 }
 
 loadCemeteriesGeoJSON();
+// HASHAR BELGILASH
+function hasharBelgilash(){
+  const joy = prompt("Masjid nomini kiriting:");
+  if(!joy) return;
 
+  const kun = prompt("Hashar sanasi (masalan: 20.12.2026):");
+  if(!kun) return;
+
+  const vaqt = prompt("Hashar vaqti (masalan: 09:00):");
+  if(!vaqt) return;
+
+  const yangiHashar = {
+    id: Date.now(),
+    mosque: joy,
+    date: kun,
+    time: vaqt,
+    yes: 0,
+    no: 0
+  };
+
+  data.events.push(yangiHashar);
+  save();
+  render();
+
+  alert("Hashar muvaffaqiyatli qo‘shildi!");
+}
 </script>
 <style>
 .hero-image {
