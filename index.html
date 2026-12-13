@@ -303,5 +303,36 @@ document.getElementById("galleryList").appendChild(img);
 };
 render();
 </script>
+  <script>
+let ovozlar = JSON.parse(localStorage.getItem("hasharOvoz")) || {
+  boraman: 0,
+  bormayman: 0
+};
+
+let meningOvozim = localStorage.getItem("meningOvozim");
+
+function korsat() {
+  document.getElementById("boraman").textContent = ovozlar.boraman;
+  document.getElementById("bormayman").textContent = ovozlar.bormayman;
+}
+
+function vote(tanlov) {
+  if (meningOvozim) {
+    alert("Siz oldin ovoz bergansiz!");
+    return;
+  }
+
+  ovozlar[tanlov]++;
+  meningOvozim = tanlov;
+
+  localStorage.setItem("hasharOvoz", JSON.stringify(ovozlar));
+  localStorage.setItem("meningOvozim", tanlov);
+
+  korsat();
+  alert("Ovozingiz qabul qilindi!");
+}
+
+korsat();
+  </script>
 </body>
 </html>
