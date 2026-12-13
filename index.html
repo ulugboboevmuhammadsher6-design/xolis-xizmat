@@ -235,7 +235,24 @@ style="width:100%;height:auto;display:block;">
 </div>
 </div>
 </section>
+<div class="card section">
+  <h3>🎙️ Ovozli xabar boshqaruvi</h3>
+  <p class="sub">Ko‘ngillilarga ovozli e’lon yuboring.</p>
 
+  <div class="actions">
+    <button class="btn" id="startVoiceBtn">🎙️ Ovoz yozish</button>
+    <button class="btn danger" id="stopVoiceBtn" disabled>⏹ To‘xtatish</button>
+  </div>
+
+  <audio id="voicePreview" controls style="width:100%;display:none"></audio>
+
+  <div class="actions">
+    <button class="btn" id="publishVoiceBtn" disabled>📢 Hammaga e’lon qilish</button>
+    <button class="btn danger" id="deleteVoiceBtn">🗑 O‘chirish</button>
+  </div>
+
+  <p class="sub" id="voiceStatus">Ovoz yozishga tayyor.</p>
+</div>
 <div class="footer-note">Xolis Xizmat • Ezgu niyat, xolis xizmat</div>
 </main>
 
