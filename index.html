@@ -218,6 +218,27 @@ function hasharBelgilash(){
       "Parol noto‘g‘ri!";
   }
  }
+ // HUDUDNI SAQLASH
+(function(){
+  const region = document.getElementById("regionSelect");
+  const district = document.getElementById("districtInput");
+  const button = document.getElementById("saveRegion");
+  const message = document.getElementById("regionMessage");
+
+  region.value = localStorage.getItem("xolisRegion") || "";
+  district.value = localStorage.getItem("xolisDistrict") || "";
+
+  button.onclick = function(){
+    if(!region.value || !district.value.trim()){
+      message.textContent = "Viloyat va tumanni tanlang!";
+      return;
+    }
+
+    localStorage.setItem("xolisRegion", region.value);
+    localStorage.setItem("xolisDistrict", district.value.trim());
+    message.textContent = "Hududingiz saqlandi!";
+  };
+})();
 </script>
 <style>
 .hero-image {
