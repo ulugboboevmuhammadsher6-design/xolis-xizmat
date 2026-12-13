@@ -708,25 +708,15 @@ try {
         return;
       }
 
-      if (!navigator.mediaDevices?.getUserMedia ||
-          !window.MediaRecorder) {
+      if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
         status("Brauzer ovoz yozishni qo‘llab-quvvatlamaydi.");
         return;
       }
 
-      audioStream = await navigator.mediaDevices.getUserMedia({
-        audio: true
-      });
+      audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
 
-      const types = [
-        "audio/webm;codecs=opus",
-        "audio/webm",
-        "audio/mp4"
-      ];
-
-      const mimeType = types.find(type =>
-        MediaRecorder.isTypeSupported(type)
-      );
+      const types = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"];
+      const mimeType = types.find(type => MediaRecorder.isTypeSupported(type));
 
       recorder = mimeType
         ? new MediaRecorder(audioStream, { mimeType })
@@ -735,9 +725,7 @@ try {
       const chunks = [];
 
       recorder.ondataavailable = event => {
-        if (event.data.size > 0) {
-          chunks.push(event.data);
-        }
+        if (event.data.size > 0) chunks.push(event.data);
       };
 
       recorder.onstop = () => {
@@ -745,59 +733,34 @@ try {
           type: recorder.mimeType || "audio/webm"
         });
 
-        if (previewUrl) {
-          URL.revokeObjectURL(previewUrl);
-        }
-
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
         previewUrl = URL.createObjectURL(recordedBlob);
 
-        const preview = $("voicePreview");
-
-        if (preview) {
-          preview.src = previewUrl;
-          preview.style.display = "block";
-        }
-
-        if ($("publishVoiceBtn")) {
-          $("publishVoiceBtn").disabled = false;
-        }
+        $("voicePreview").src = previewUrl;
+        $("voicePreview").style.display = "block";
+        $("publishVoiceBtn").disabled = recordedBlob.size === 0;
 
         audioStream?.getTracks().forEach(track => track.stop());
         audioStream = null;
+
+        $("startVoiceBtn").disabled = false;
+        $("stopVoiceBtn").disabled = true;
 
         status("Ovoz yozildi. Eshitib ko‘rishingiz mumkin.");
       };
 
       recorder.start();
-
       $("startVoiceBtn").disabled = true;
       $("stopVoiceBtn").disabled = false;
-
       status("Ovoz yozilmoqda...");
-} catch (error) {
-  console.error("FIREBASE STORAGE XATOSI:", error);
 
-  status(
-    "Xatolik: " +
-    (error.code || "noma'lum") +
-    " — " +
-    (error.message || "Yuklash amalga oshmadi")
-  );
-
-  $("publishVoiceBtn").disabled = false;
-    }
-  // Yozishni to'xtatish
-  $("stopVoiceBtn")?.addEventListener("click", () => {
-    if (recorder && recorder.state !== "inactive") {
-      recorder.stop();
-    }
-
-    if ($("startVoiceBtn")) {
+    } catch (error) {
+      console.error("MIKROFON XATOSI:", error);
+      audioStream?.getTracks().forEach(track => track.stop());
+      audioStream = null;
       $("startVoiceBtn").disabled = false;
-    }
-
-    if ($("stopVoiceBtn")) {
       $("stopVoiceBtn").disabled = true;
+      status("Mikrofon xatosi: " + error.message);
     }
   });
 
