@@ -127,7 +127,64 @@ window.vote=(id,v)=>{let e=data.events.find(x=>x.id===id);if(!e)return;let old=m
 window.like=id=>{let e=data.events.find(x=>x.id===id);if(!e)return;e.liked=!e.liked;e.likes=Math.max(0,e.likes+(e.liked?1:-1));save();render()};
 function modal(title,body){$("modalBody").innerHTML=`<h3>${title}</h3>${body}`;$("modalBack").classList.add("show")}
 $("closeModal").onclick=()=>$("modalBack").classList.remove("show");$("modalBack").onclick=e=>{if(e.target===$("modalBack"))$("modalBack").classList.remove("show")};
-function addPlace(type){modal(type==="cemetery"?"Qabriston qo‘shish":"Masjid qo‘shish",`<form id="placeForm" class="form-grid"><input class="field full" name="name" placeholder="Nomi" required><input class="field" name="region" placeholder="Viloyat / tuman"><input class="field" name="address" placeholder="Manzil"><button class="btn field full" type="submit">Saqlash</button></form>`);$("placeForm").onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);data[type==="cemetery"?"cemeteries":"mosques"].push({id:Date.now(),name:f.get("name"),region:f.get("region"),address:f.get("address"),type});save();$("modalBack").classList.remove("show");render()}}
+
+function addPlace(type){
+  const regions = [
+    "Andijon",
+    "Buxoro",
+    "Farg‘ona",
+    "Jizzax",
+    "Namangan",
+    "Navoiy",
+    "Qashqadaryo",
+    "Samarqand",
+    "Sirdaryo",
+    "Surxondaryo",
+    "Toshkent viloyati",
+    "Xorazm",
+    "Qoraqalpog‘iston Respublikasi",
+    "Toshkent shahri"
+  ];
+
+  const options = regions.map(r =>
+    `<option value="${r}">${r}</option>`
+  ).join("");
+
+  modal(
+    type==="cemetery" ? "Qabriston qo‘shish" : "Masjid qo‘shish",
+    `<form id="placeForm" class="form-grid">
+      <input class="field full" name="name" placeholder="Nomi" required>
+      <select class="field full" name="region" required>
+        <option value="">Viloyatni tanlang</option>
+        ${options}
+      </select>
+      <input class="field full" name="district" placeholder="Tuman yoki shahar" required>
+      <input class="field full" name="address" placeholder="To‘liq manzil">
+      <button class="btn field full" type="submit">Saqlash</button>
+    </form>`
+  );
+
+  $("placeForm").onsubmit=e=>{
+    e.preventDefault();
+    let f=new FormData(e.target);
+    const region=f.get("region");
+    const district=f.get("district").trim();
+
+    data[type==="cemetery"?"cemeteries":"mosques"].push({
+      id:Date.now(),
+      name:f.get("name"),
+      region:region,
+      district:district,
+      address:f.get("address"),
+      type
+    });
+
+    save();
+    $("modalBack").classList.remove("show");
+    render();
+  };
+}
+
 $("addMosqueBtn").onclick=()=>addPlace("mosque");$("addCemeteryBtn").onclick=()=>addPlace("cemetery");
 $("addEventBtn").onclick=()=>{modal("Hashar yaratish",`<form id="eventForm" class="form-grid"><input class="field full" name="title" placeholder="Hashar nomi" required><input class="field full" name="place" placeholder="Manzil / masjid nomi" required><input class="field" name="date" type="date" required><input class="field" name="time" type="time" value="08:00"><textarea class="field full" name="details" placeholder="Tadbir haqida"></textarea><button class="btn field full" type="submit">Hasharni saqlash</button></form>`);$("eventForm").onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);data.events.unshift({id:Date.now(),title:f.get("title"),place:f.get("place"),date:f.get("date"),time:f.get("time"),details:f.get("details"),yes:0,no:0,likes:0,liked:false});save();$("modalBack").classList.remove("show");render()}}
 $("photoInput").onchange=e=>{for(const file of [...e.target.files]){if(!file.type.startsWith("image/"))continue;const url=URL.createObjectURL(file);const el=document.createElement("div");el.className="photo";const img=document.createElement("img");img.src=url;el.appendChild(img);$("galleryGrid").prepend(el)}};
@@ -206,7 +263,6 @@ function hasharBelgilash(){
 
   alert("Hashar muvaffaqiyatli qo‘shildi!");
 }
- document.getElementById("addEventBtn").onclick = hasharBelgilash;
  function adminLogin(){
   const password = document.getElementById("adminPassword").value;
 
