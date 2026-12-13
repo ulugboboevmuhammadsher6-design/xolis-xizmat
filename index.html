@@ -886,54 +886,17 @@ $("deleteVoiceBtn").addEventListener("click", async()=>{
   }finally{
     $("deleteVoiceBtn").disabled=false;
   }
+
+  } finally {
+    $("deleteVoiceBtn").disabled = false;
+  }
 });
 
-    if (!window.xolisAdminLoggedIn) {
-      status("Avval administrator sifatida kiring.");
-      return;
-    }
-
-    try {
-      const snapshot = await getDoc(voiceDoc);
-
-      if (snapshot.exists()) {
-        const data = snapshot.data();
-
-        await deleteDoc(voiceDoc);
-
-        if (data.storagePath) {
-          try {
-            await deleteObject(ref(storage, data.storagePath));
-          } catch (error) {
-            console.warn("Audio fayl o‘chirilmadi:", error);
-          }
-        }
-      }
-
-      recordedBlob = null;
-
-      if (previewUrl) {
-        URL.revokeObjectURL(previewUrl);
-        previewUrl = null;
-      }
-
-      if ($("voicePreview")) {
-        $("voicePreview").removeAttribute("src");
-        $("voicePreview").style.display = "none";
-      }
-
-      if ($("publishVoiceBtn")) {
-        $("publishVoiceBtn").disabled = true;
-      }
-
-      status("Ovozli xabar o‘chirildi.");
-
-    } catch (error) {
-      console.error(error);
-      status("O‘chirishda xatolik yuz berdi.");
-    }
-  });
-
+} catch (error) {
+  window.firebaseReady = false;
+  console.error("Firebase xatosi:", error);
+}
+</script>
 } catch (error) {
   window.firebaseReady = false;
   console.error("Firebase xatosi:", error);
