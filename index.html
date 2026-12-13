@@ -621,6 +621,298 @@ render();
 loadCemeteriesGeoJSON();
 </script>
 
-<!-- FIREBASE BOSHLANG'ICH ULASHI -->
+  <!-- FIREBASE BOSHLANG'ICH ULASHI -->
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  getDoc,
+  deleteDoc,
+  onSnapshot,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+import {
+  getStorage,
+  ref,
+  uploadBytes,
+  getDownloadURL,
+  deleteObject
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-storage.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDlUAost4ncJZY4g5VZiWhcmEVAJ7h8wQE",
+  authDomain: "xolis-xizmat-84932.firebaseapp.com",
+  projectId: "xolis-xizmat-84932",
+  storageBucket: "xolis-xizmat-84932.firebasestorage.app",
+  messagingSenderId: "920706480381",
+  appId: "1:920706480381:web:36876fe9ea96642051a694"
+};
+
+try {
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const storage = getStorage(app);
+
+  window.firebaseReady = true;
+  window.xolisDB = db;
+
+  console.log("Firebase ishga tushdi.");
+
+  const voiceDoc = doc(db, "xolis", "voiceAnnouncement");
+
+  let recorder = null;
+  let audioStream = null;
+  let recordedBlob = null;
+  let previewUrl = null;
+
+  const $ = id => document.getElementById(id);
+
+  function status(message) {
+    if ($("voiceStatus")) {
+      $("voiceStatus").textContent = message;
+    }
+  }
+
+  // Ommaga e'lon qilingan ovozni ko'rsatish
+  onSnapshot(voiceDoc, snapshot => {
+    const text = $("publicVoiceText");
+    const audio = $("publicVoiceAudio");
+
+    if (!text || !audio) return;
+
+    if (snapshot.exists() && snapshot.data().audioUrl) {
+      text.textContent =
+        snapshot.data().message || "Administrator xabari";
+
+      audio.src = snapshot.data().audioUrl;
+      audio.style.display = "block";
+    } else {
+      text.textContent = "Hozircha ovozli xabar yo‘q.";
+      audio.removeAttribute("src");
+      audio.style.display = "none";
+    }
+  }, error => {
+    console.error("Ovozli xabar xatosi:", error);
+  });
+
+  // Ovoz yozishni boshlash
+  $("startVoiceBtn")?.addEventListener("click", async () => {
+    try {
+      if (!window.xolisAdminLoggedIn) {
+        status("Avval administrator sifatida kiring.");
+        return;
+      }
+
+      if (!navigator.mediaDevices?.getUserMedia ||
+          !window.MediaRecorder) {
+        status("Brauzer ovoz yozishni qo‘llab-quvvatlamaydi.");
+        return;
+      }
+
+      audioStream = await navigator.mediaDevices.getUserMedia({
+        audio: true
+      });
+
+      const types = [
+        "audio/webm;codecs=opus",
+        "audio/webm",
+        "audio/mp4"
+      ];
+
+      const mimeType = types.find(type =>
+        MediaRecorder.isTypeSupported(type)
+      );
+
+      recorder = mimeType
+        ? new MediaRecorder(audioStream, { mimeType })
+        : new MediaRecorder(audioStream);
+
+      const chunks = [];
+
+      recorder.ondataavailable = event => {
+        if (event.data.size > 0) {
+          chunks.push(event.data);
+        }
+      };
+
+      recorder.onstop = () => {
+        recordedBlob = new Blob(chunks, {
+          type: recorder.mimeType || "audio/webm"
+        });
+
+        if (previewUrl) {
+          URL.revokeObjectURL(previewUrl);
+        }
+
+        previewUrl = URL.createObjectURL(recordedBlob);
+
+        const preview = $("voicePreview");
+
+        if (preview) {
+          preview.src = previewUrl;
+          preview.style.display = "block";
+        }
+
+        if ($("publishVoiceBtn")) {
+          $("publishVoiceBtn").disabled = false;
+        }
+
+        audioStream?.getTracks().forEach(track => track.stop());
+        audioStream = null;
+
+        status("Ovoz yozildi. Eshitib ko‘rishingiz mumkin.");
+      };
+
+      recorder.start();
+
+      $("startVoiceBtn").disabled = true;
+      $("stopVoiceBtn").disabled = false;
+
+      status("Ovoz yozilmoqda...");
+
+    } catch (error) {
+      console.error(error);
+      status("Mikrofonga ruxsat berilmadi yoki xatolik yuz berdi.");
+    }
+  });
+
+  // Yozishni to'xtatish
+  $("stopVoiceBtn")?.addEventListener("click", () => {
+    if (recorder && recorder.state !== "inactive") {
+      recorder.stop();
+    }
+
+    if ($("startVoiceBtn")) {
+      $("startVoiceBtn").disabled = false;
+    }
+
+    if ($("stopVoiceBtn")) {
+      $("stopVoiceBtn").disabled = true;
+    }
+  });
+
+  // Ovozli xabarni hammaga e'lon qilish
+  $("publishVoiceBtn")?.addEventListener("click", async () => {
+    if (!window.xolisAdminLoggedIn) {
+      status("Avval administrator sifatida kiring.");
+      return;
+    }
+
+    if (!recordedBlob) {
+      status("Avval ovoz yozing.");
+      return;
+    }
+
+    try {
+      $("publishVoiceBtn").disabled = true;
+      status("Ovoz yuklanmoqda...");
+
+      const oldSnapshot = await getDoc(voiceDoc);
+      const oldPath = oldSnapshot.exists()
+        ? oldSnapshot.data().storagePath
+        : null;
+
+      const extension = recordedBlob.type.includes("mp4")
+        ? "mp4"
+        : "webm";
+
+      const storagePath =
+        "voice-announcements/voice-" +
+        Date.now() + "." + extension;
+
+      const audioRef = ref(storage, storagePath);
+
+      await uploadBytes(audioRef, recordedBlob, {
+        contentType: recordedBlob.type
+      });
+
+      const audioUrl = await getDownloadURL(audioRef);
+
+      await setDoc(voiceDoc, {
+        audioUrl,
+        storagePath,
+        message: "Administratorning rasmiy ovozli xabari",
+        updatedAt: serverTimestamp()
+      });
+
+      if (oldPath) {
+        try {
+          await deleteObject(ref(storage, oldPath));
+        } catch (error) {
+          console.warn("Eski audio fayl o‘chirilmadi:", error);
+        }
+      }
+
+      status("Ovozli xabar hammaga e’lon qilindi!");
+
+      recordedBlob = null;
+      $("publishVoiceBtn").disabled = true;
+
+    } catch (error) {
+      console.error(error);
+      status("Yuklashda xatolik. Firebase Storage sozlamalarini tekshiring.");
+      $("publishVoiceBtn").disabled = false;
+    }
+  });
+
+  // Ovozli xabarni o'chirish
+  $("deleteVoiceBtn")?.addEventListener("click", async () => {
+    if (!window.xolisAdminLoggedIn) {
+      status("Avval administrator sifatida kiring.");
+      return;
+    }
+
+    try {
+      const snapshot = await getDoc(voiceDoc);
+
+      if (snapshot.exists()) {
+        const data = snapshot.data();
+
+        await deleteDoc(voiceDoc);
+
+        if (data.storagePath) {
+          try {
+            await deleteObject(ref(storage, data.storagePath));
+          } catch (error) {
+            console.warn("Audio fayl o‘chirilmadi:", error);
+          }
+        }
+      }
+
+      recordedBlob = null;
+
+      if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+        previewUrl = null;
+      }
+
+      if ($("voicePreview")) {
+        $("voicePreview").removeAttribute("src");
+        $("voicePreview").style.display = "none";
+      }
+
+      if ($("publishVoiceBtn")) {
+        $("publishVoiceBtn").disabled = true;
+      }
+
+      status("Ovozli xabar o‘chirildi.");
+
+    } catch (error) {
+      console.error(error);
+      status("O‘chirishda xatolik yuz berdi.");
+    }
+  });
+
+} catch (error) {
+  window.firebaseReady = false;
+  console.error("Firebase xatosi:", error);
+}
+</script>
+
 </body>
 </html>
