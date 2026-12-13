@@ -182,6 +182,17 @@ function hasharBelgilash(){
   alert("Hashar muvaffaqiyatli qo‘shildi!");
 }
  document.getElementById("addEventBtn").onclick = hasharBelgilash;
+ function adminLogin(){
+  const password = document.getElementById("adminPassword").value;
+
+  if(password === "BOSHADMIN123"){
+    document.getElementById("adminMessage").textContent =
+      "Xush kelibsiz, Bosh administrator!";
+  } else {
+    document.getElementById("adminMessage").textContent =
+      "Parol noto‘g‘ri!";
+  }
+ }
 </script>
 <style>
 .hero-image {
