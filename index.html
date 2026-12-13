@@ -622,29 +622,7 @@ loadCemeteriesGeoJSON();
 </script>
 
 <!-- FIREBASE BOSHLANG'ICH ULASHI -->
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-import {getFirestore} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
-const firebaseConfig={
-apiKey:"AIzaSyDlUAost4ncJZY4g5VZiWhcmEVAJ7h8wQE",
-authDomain:"xolis-xizmat-84932.firebaseapp.com",
-projectId:"xolis-xizmat-84932",
-storageBucket:"xolis-xizmat-84932.firebasestorage.app",
-messagingSenderId:"920706480381",
-appId:"1:920706480381:web:36876fe9ea96642051a694"
-};
-
-try{
-const app=initializeApp(firebaseConfig);
-const db=getFirestore(app);
-window.firebaseReady=true;
-window.xolisDB=db;
-console.log("Firebase ishga tushdi.");
-}catch(error){
-window.firebaseReady=false;
-console.error("Firebase xatosi:",error);
-}
 </script>
 
 </body>
