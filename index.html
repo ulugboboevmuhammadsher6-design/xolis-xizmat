@@ -2,668 +2,285 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#087a43">
 <title>Xolis Xizmat — Ko‘ngillilar platformasi</title>
 <style>
-:root{--green:#087a43;--deep:#075b35;--mint:#eaf7ef;--ink:#173b29;--muted:#6b7d72;--line:#e3eee6;--white:#fff;--gold:#f2b84b;--shadow:0 12px 35px rgba(10,74,42,.09)}
-*{box-sizing:border-box}
-body{margin:0;background:#f4f8f5;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-.app{max-width:1120px;margin:auto;min-height:100vh;background:#f8fbf9;padding-bottom:86px}
-.top{background:linear-gradient(135deg,#087a43,#075b35);color:white;padding:18px 22px 30px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
-.top:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff20;border-radius:50%;right:-70px;top:-125px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06}
-.brand{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
-.logo{width:52px;height:52px;border-radius:17px;background:#fff;display:grid;place-items:center;box-shadow:0 5px 18px #003b2228}
-.logo svg{width:40px;height:40px}
-.brand h1{font-size:21px;margin:0;font-weight:850;letter-spacing:.2px}
-.brand p{margin:3px 0 0;color:#d9f3e2;font-size:12px}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.top-actions{display:flex;gap:8px}
-.circle-btn{border:1px solid #ffffff50;background:#ffffff18;color:#fff;border-radius:13px;width:40px;height:40px;font-size:18px}
-.hero{position:relative;z-index:1;margin-top:25px;display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center}
-.eyebrow{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#bce9ca;font-weight:800}
-.hero h2{font-size:clamp(25px,4vw,38px);line-height:1.12;margin:9px 0 10px;max-width:570px}
-.hero p{color:#e2f4e8;margin:0;line-height:1.55;font-size:14px;max-width:520px}
-.hero-art{height:150px;border-radius:22px;background:linear-gradient(145deg,#ffffff1c,#ffffff08);border:1px solid #ffffff35;display:flex;align-items:center;justify-content:center;gap:12px}
-.person{width:76px;height:92px;border-radius:40px 40px 18px 18px;background:#e4f6e9;position:relative;display:flex;justify-content:center;align-items:flex-end;padding-bottom:9px;color:var(--deep);font-size:28px}
-.person:before{content:"";position:absolute;width:34px;height:34px;border-radius:50%;background:#f2c9a2;top:-12px;border:4px solid #e4f6e9}
-.person.two{background:#c8ead3}
-.handshake{font-size:31px;z-index:2;margin:0 -18px}
-.content{padding:20px 18px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:-2px}
-.stat{background:white;border:1px solid var(--line);border-radius:17px;padding:14px;box-shadow:var(--shadow)}
-.stat .ico{font-size:20px}
-.stat b{display:block;font-size:22px;margin:5px 0 1px}
-.stat small{color:var(--muted);font-size:11px}
-.section{margin-top:25px}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
-.section-head h3{font-size:18px;margin:0}
-.sub{font-size:12px;color:var(--muted)}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
-.tile{background:white;border:1px solid var(--line);border-radius:18px;padding:16px 12px;text-align:left;color:var(--ink);box-shadow:var(--shadow);min-height:104px}
-.tile .tile-ico{font-size:25px;display:block;margin-bottom:9px}
-.tile b{font-size:13px;display:block}
-.tile small{color:var(--muted);font-size:11px}
-.card{background:white;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
-.event{display:grid;grid-template-columns:1fr auto;gap:15px;align-items:start}
-.tag{display:inline-flex;padding:5px 9px;border-radius:20px;background:var(--mint);color:var(--deep);font-size:10px;font-weight:800}
-.event h4{font-size:17px;margin:9px 0 6px}
-.event p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}
-.event-side{text-align:right}
-.event-side strong{font-size:22px;display:block}
-.event-side small{color:var(--muted);font-size:11px}
-.btn{border:0;border-radius:12px;padding:10px 14px;font-size:12px;font-weight:800;background:var(--green);color:white}
-.btn.secondary{background:var(--mint);color:var(--deep)}
-.btn.outline{background:white;border:1px solid var(--line);color:var(--ink)}
-.btn.danger{background:#fff0ef;color:#b43a30}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.like{background:#fff0f2;color:#c23c58}
-.like.active{background:#c23c58;color:white}
-.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:5px}
-.tab{white-space:nowrap;border:1px solid var(--line);border-radius:20px;padding:8px 13px;background:white;color:var(--muted);font-size:12px}
-.tab.active{background:var(--green);color:white;border-color:var(--green)}
-.directory-list{display:grid;gap:9px}
-.place{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border:1px solid var(--line);border-radius:15px;background:#fff}
-.place-icon{width:42px;height:42px;border-radius:13px;background:var(--mint);display:grid;place-items:center;font-size:21px;flex:none}
-.place-info{flex:1;min-width:0}
-.place-info b{font-size:13px;display:block}
-.place-info small{font-size:11px;color:var(--muted)}
-.place-actions{display:flex;gap:6px}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.photo{aspect-ratio:1/1;border-radius:14px;background:linear-gradient(145deg,#e1f2e6,#b7ddc4);display:grid;place-items:center;overflow:hidden;color:#47785a;font-size:12px}
-.photo img{width:100%;height:100%;object-fit:cover}
-.photo .placeholder{font-size:29px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.field{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;background:#fbfdfb;color:var(--ink);font-size:13px}
-.field.full{grid-column:1/-1}
-textarea.field{min-height:76px;resize:vertical}
-.notice{background:#fff8e9;border:1px solid #f5e5bf;color:#765b20;border-radius:13px;padding:11px;font-size:11px;line-height:1.5;margin-top:12px}
-.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(1120px,100%);display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line);padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:10}
-.nav{border:0;background:none;color:#7c8d82;font-size:10px;display:grid;gap:4px;justify-items:center}
-.nav span{font-size:19px}
-.nav.active{color:var(--green);font-weight:850}
-.page{display:none}
-.page.active{display:block}
-.empty{padding:20px;text-align:center;color:var(--muted);font-size:12px}
-.modal-back{position:fixed;inset:0;background:#09271780;display:none;align-items:center;justify-content:center;padding:18px;z-index:30}
-.modal-back.show{display:flex}
-.modal{background:white;border-radius:20px;padding:19px;width:min(460px,100%);max-height:85vh;overflow:auto}
-.modal h3{margin:0 0 14px}
-.modal-close{float:right;border:0;background:var(--mint);border-radius:10px;padding:6px 10px}
-.hidden{display:none!important}
-.footer-note{text-align:center;color:#84958a;font-size:10px;margin:25px 0 5px}
-.hero-image{width:100%;margin:0 auto;padding:10px}
-.hero-image img{width:100%;height:auto;display:block;border-radius:18px}
-@media(max-width:650px){
-.hero{grid-template-columns:1fr}
-.hero-art{height:105px}
-.person{transform:scale(.8)}
-.stats{grid-template-columns:repeat(2,1fr)}
-.tiles{grid-template-columns:repeat(2,1fr)}
-.event{grid-template-columns:1fr}
-.event-side{text-align:left;display:flex;align-items:center;gap:8px}
-.content{padding:17px 13px}
-.top{padding:16px 16px 25px}
-.gallery{grid-template-columns:repeat(3,1fr)}
-}
+:root{--green:#087a43;--deep:#075b35;--mint:#eaf7ef;--ink:#173b29;--muted:#718078;--line:#e1ece4;--white:#fff;--gold:#f2b84b;--shadow:0 8px 24px rgba(10,74,42,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#eef5f0;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}
+.app{max-width:1120px;min-height:100vh;margin:auto;background:#f7faf8;padding-bottom:90px;overflow:hidden}
+.top{position:relative;overflow:hidden;padding:18px 20px 28px;color:#fff;background:linear-gradient(135deg,#087a43,#075b35 75%);border-radius:0 0 28px 28px}
+.top:before,.top:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;pointer-events:none}.top:before{width:280px;height:280px;right:-90px;top:-140px;box-shadow:0 0 0 28px #ffffff09,0 0 0 58px #ffffff06}.top:after{width:170px;height:170px;left:-100px;bottom:-100px}
+.topline,.brand,.top-actions,.hero,.section-head,.row-between{display:flex;align-items:center;justify-content:space-between;gap:12px}.topline,.hero{position:relative;z-index:1}.brand{justify-content:flex-start}.logo{width:52px;height:52px;flex:none;border-radius:17px;background:#fff;color:var(--green);display:grid;place-items:center;font-size:30px;box-shadow:0 5px 18px #003b2228}.brand h1{font-size:21px;margin:0;font-weight:850}.brand p{font-size:12px;margin:3px 0 0;color:#d9f3e2}.circle-btn{width:40px;height:40px;border:1px solid #ffffff50;border-radius:13px;background:#ffffff18;color:#fff;font-size:18px}
+.hero{margin-top:25px;align-items:center}.hero-copy{max-width:600px}.eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#bce9ca;font-weight:800}.hero h2{font-family:Georgia,serif;font-style:italic;font-size:clamp(27px,5vw,42px);line-height:1.08;margin:9px 0 12px}.hero p{font-size:13px;line-height:1.5;color:#e2f4e8;margin:0}.hero-pill{display:inline-block;margin-top:14px;padding:10px 16px;border-radius:30px;background:#e5f8ec;color:#075b35;font-size:13px;font-weight:800}.hero-art{width:38%;min-width:170px;height:145px;border:1px solid #ffffff35;border-radius:22px;background:linear-gradient(145deg,#ffffff22,#ffffff08);display:grid;place-items:center;font-size:78px}
+.content{padding:18px 17px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:-1px}.stat{min-width:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 8px;text-align:center;box-shadow:var(--shadow)}.stat .ico{font-size:23px}.stat b{display:block;font-size:23px;margin:3px 0}.stat small{font-size:11px;color:var(--muted)}
+.section{margin-top:24px}.section-head{margin-bottom:12px}.section-head h3{font-size:17px;margin:0}.sub{font-size:12px;color:var(--muted);line-height:1.5}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tile{min-height:112px;border:1px solid var(--line);border-radius:18px;padding:14px 8px;background:#fff;color:var(--ink);text-align:center;box-shadow:var(--shadow);transition:transform .15s}.tile:active,.btn:active{transform:scale(.98)}.tile .tile-ico{display:block;font-size:30px;margin-bottom:7px}.tile b{display:block;font-size:13px}.tile small{font-size:10px;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:15px;box-shadow:var(--shadow)}.event{display:grid;grid-template-columns:1fr auto;gap:12px}.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:var(--mint);color:var(--deep);font-size:10px;font-weight:850}.event h4{font-size:16px;margin:8px 0 6px}.event p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}.event-side{text-align:right}.event-side strong{font-size:21px;display:block}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.btn{border:0;border-radius:12px;padding:10px 13px;background:var(--green);color:#fff;font-size:12px;font-weight:800}.btn.secondary{background:var(--mint);color:var(--deep)}.btn.outline{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn.danger{background:#fff0ef;color:#b43a30}.btn.gold{background:#fff5df;color:#795516}
+.directory-list{display:grid;gap:9px}.place{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);border-radius:15px;background:#fff}.place-icon{width:42px;height:42px;flex:none;border-radius:13px;background:var(--mint);display:grid;place-items:center;font-size:21px}.place-info{flex:1;min-width:0}.place-info b{display:block;font-size:13px}.place-info small{font-size:11px;color:var(--muted)}.place-actions{display:flex;gap:5px;flex-wrap:wrap}
+.field{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fbfdfb;color:var(--ink);font-size:13px;outline:none}.field:focus{border-color:#64ad7e;box-shadow:0 0 0 3px #087a4312}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.full{grid-column:1/-1}textarea.field{min-height:80px;resize:vertical}label{display:block;font-size:12px;font-weight:700;margin:9px 0 5px}
+.page{display:none}.page.active{display:block}.empty{padding:22px;text-align:center;color:var(--muted);font-size:12px;background:#fff;border:1px dashed var(--line);border-radius:15px}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.photo{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#e1f2e6,#b7ddc4);display:grid;place-items:center}.photo img{width:100%;height:100%;object-fit:cover}.photo button{position:absolute;top:5px;right:5px;border:0;border-radius:8px;background:#0009;color:#fff;padding:5px 8px}
+.voice-box{display:flex;align-items:center;gap:12px}.voice-icon{font-size:30px}.voice-box audio{width:100%;min-width:0}.notice{margin-top:12px;padding:11px;border-radius:13px;background:#fff8e9;border:1px solid #f5e5bf;color:#765b20;font-size:11px;line-height:1.5}
+.bottom{position:fixed;z-index:20;bottom:0;left:50%;transform:translateX(-50%);width:min(1120px,100%);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:#fffffff2;backdrop-filter:blur(12px);border-top:1px solid var(--line)}.nav{border:0;background:none;color:#7c8d82;font-size:10px;display:grid;gap:3px;justify-items:center;padding:3px}.nav span{font-size:20px}.nav.active{color:var(--green);font-weight:850}
+.modal-back{position:fixed;z-index:50;inset:0;background:#09271788;display:none;align-items:center;justify-content:center;padding:16px}.modal-back.show{display:flex}.modal{width:min(480px,100%);max-height:88vh;overflow:auto;padding:18px;border-radius:20px;background:#fff}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modal-head h3{margin:0;font-size:18px}.modal-close{border:0;background:var(--mint);border-radius:10px;padding:7px 10px;color:var(--deep)}.hidden{display:none!important}.footer-note{text-align:center;color:#84958a;font-size:10px;margin:25px 0 5px}
+@media(max-width:650px){.top{padding:15px 15px 24px}.hero{gap:8px}.hero-art{min-width:100px;width:31%;height:110px;font-size:55px}.hero h2{font-size:29px}.stats{gap:7px}.stat{padding:11px 4px}.stat b{font-size:20px}.tiles{grid-template-columns:repeat(2,1fr)}.content{padding:15px 12px}.event{grid-template-columns:1fr}.event-side{text-align:left;display:flex;align-items:center;gap:7px}.place{align-items:flex-start}.place-actions .btn{padding:8px;font-size:11px}}
+@media(max-width:360px){.brand h1{font-size:18px}.hero-art{display:none}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}}
 </style>
 </head>
-
 <body>
 <div class="app">
-
-<!-- ASOSIY RASM: FAYL NOMI O'ZGARTIRILMADI -->
-<img src="image_1.jpg" alt="Xolis Xizmat"
-style="width:100%;height:auto;display:block;">
+<header class="top">
+  <div class="topline">
+    <div class="brand"><div class="logo">🕌</div><div><h1>Xolis Xizmat</h1><p>Ko‘ngillilar platformasi</p></div></div>
+    <div class="top-actions"><button class="circle-btn" id="notificationBtn" aria-label="Bildirishnomalar">🔔</button><button class="circle-btn" id="settingsBtn" aria-label="Profil">⚙️</button></div>
+  </div>
+  <div class="hero">
+    <div class="hero-copy"><div class="eyebrow">Birlikda ezgu ishlar</div><h2>Ezgu niyat,<br>xolis xizmat</h2><p>Masjidlar va mahallalar obodligi uchun birgalikda xizmat qilamiz.</p><span class="hero-pill">Birgalikda yaxshilik sari</span></div>
+    <div class="hero-art" aria-hidden="true">🤝</div>
+  </div>
+</header>
 
 <main class="content">
-
-<div class="stats">
-<div class="stat"><span class="ico">🕌</span><b id="mosqueCount">2</b><small>Masjidlar</small></div>
-<div class="stat"><span class="ico">🌳</span><b id="cemeteryCount">1</b><small>Qabristonlar</small></div>
-<div class="stat"><span class="ico">🙋</span><b id="volunteerCount">0</b><small>Ko‘ngillilar</small></div>
-<div class="stat"><span class="ico">🧹</span><b id="eventCount">1</b><small>Hasharlar</small></div>
-</div>
-
-<section class="section page active" id="homePage">
-<div class="section-head"><h3>Asosiy bo‘limlar</h3><span class="sub">Xolis xizmat</span></div>
-
-<div class="tiles">
-<button class="tile" data-go="mosques"><span class="tile-ico">🕌</span><b>Masjidlar</b><small>Masjidlar ro‘yxati</small></button>
-<button class="tile" data-go="cemeteries"><span class="tile-ico">🌳</span><b>Qabristonlar</b><small>Manzillar va xarita</small></button>
-<button class="tile" data-go="events"><span class="tile-ico">🧹</span><b>Hasharlar</b><small>Tadbir va qatnashuv</small></button>
-<button class="tile" data-go="gallery"><span class="tile-ico">📸</span><b>Galereya</b><small>Ezgu ishlar suratlari</small></button>
-</div>
-
-<div class="section-head section"><h3>Yaqin hasharga qo‘shiling</h3><button class="btn outline" data-go="events">Barchasi</button></div>
-<div id="homeEvent"></div>
-  <div class="section">
-  <div class="section-head">
-    <h3>🎙️ Administrator xabari</h3>
-    <span class="sub">Rasmiy e’lon</span>
-  </div>
-  <div class="card" id="publicVoiceBox">
-    <p class="sub" id="publicVoiceText">Hozircha ovozli xabar yo‘q.</p>
-    <audio id="publicVoiceAudio" controls style="width:100%;display:none"></audio>
-  </div>
+  <div class="stats">
+    <div class="stat"><span class="ico">🕌</span><b id="mosqueCount">0</b><small>Masjidlar</small></div>
+    <div class="stat"><span class="ico">🌳</span><b id="cemeteryCount">0</b><small>Qabristonlar</small></div>
+    <div class="stat"><span class="ico">🙋</span><b id="volunteerCount">0</b><small>Ko‘ngillilar</small></div>
+    <div class="stat"><span class="ico">🧹</span><b id="eventCount">0</b><small>Hasharlar</small></div>
   </div>
 
-<div class="section-head section"><h3>So‘nggi ezgu ishlar</h3><span class="sub">Birlikda go‘zal</span></div>
-<div class="card"><b>🤝 Har bir ko‘ngilli — katta yordam</b><p class="sub">Hasharda qatnashganingizni belgilang, boshqalarga ham ilhom bering.</p><button class="btn secondary" data-go="events">Hasharlarga qarash</button></div>
-</section>
+  <section class="section page active" id="homePage">
+    <div class="section-head"><h3>Asosiy bo‘limlar</h3><span class="sub">Xolis xizmat</span></div>
+    <div class="tiles">
+      <button class="tile" data-go="mosques"><span class="tile-ico">🕌</span><b>Masjidlar</b><small>Masjidlar ro‘yxati</small></button>
+      <button class="tile" data-go="cemeteries"><span class="tile-ico">🌳</span><b>Qabristonlar</b><small>Manzillar va xarita</small></button>
+      <button class="tile" data-go="events"><span class="tile-ico">🧹</span><b>Hasharlar</b><small>Tadbir va qatnashuv</small></button>
+      <button class="tile" data-go="gallery"><span class="tile-ico">📸</span><b>Galereya</b><small>Ezgu ishlar suratlari</small></button>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>📣 Yaqin hashar</h3><button class="btn outline" data-go="events">Barchasi</button></div>
+      <div id="homeEvent"></div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>🎙️ Administrator xabari</h3><span class="sub">Rasmiy e’lon</span></div>
+      <div class="card voice-box"><div class="voice-icon">🎙️</div><div style="flex:1;min-width:0"><p class="sub" id="publicVoiceText">Hozircha ovozli xabar yo‘q.</p><audio id="publicVoiceAudio" controls class="hidden"></audio></div></div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>🌱 So‘nggi ezgu ishlar</h3><button class="btn outline" data-go="gallery">Barchasi</button></div>
+      <div class="card"><b>🤝 Har bir ko‘ngilli — katta yordam</b><p class="sub">Hasharda qatnashing, yaxshilikka boshqalarni ham chorlang.</p><button class="btn secondary" data-go="events">Hasharlarga qarash</button></div>
+    </div>
+  </section>
 
-<section class="section page" id="mosquesPage">
-<div class="section-head"><h3>Masjidlar</h3><button class="btn" id="addMosqueBtn">+ Masjid qo‘shish</button></div>
-<div class="sub" style="margin-bottom:12px">Hozircha namunaviy ro‘yxat. Rasmiy tasdiqlangan umumrespublika bazasi hali ulanmagan.</div>
-<div class="directory-list" id="mosqueList"></div>
-</section>
+  <section class="section page" id="mosquesPage">
+    <div class="section-head"><h3>Masjidlar</h3><button class="btn" id="addMosqueBtn">+ Masjid qo‘shish</button></div>
+    <div class="directory-list" id="mosqueList"></div>
+  </section>
+  <section class="section page" id="cemeteriesPage">
+    <div class="section-head"><h3>Qabristonlar</h3><button class="btn" id="addCemeteryBtn">+ Joy qo‘shish</button></div>
+    <div class="directory-list" id="cemeteryList"></div>
+  </section>
+  <section class="section page" id="eventsPage">
+    <div class="section-head"><h3>Hashar tadbirlari</h3><button class="btn" id="addEventBtn">+ Hashar yaratish</button></div>
+    <div class="directory-list" id="eventsList"></div>
+  </section>
+  <section class="section page" id="galleryPage">
+    <div class="section-head"><h3>Ezgu ishlar galereyasi</h3></div>
+    <div class="card"><input id="photoInput" type="file" accept="image/*" multiple class="field"><p class="sub">Suratlar ushbu qurilmada saqlanadi. Boshqa telefonlarda ham ko‘rinishi uchun server xotirasi ulanishi kerak.</p></div>
+    <div class="gallery section" id="galleryGrid"></div>
+  </section>
+  <section class="section page" id="profilePage">
+    <div class="card">
+      <h3>📍 Hududingiz</h3>
+      <label for="regionSelect">Viloyat</label>
+      <select id="regionSelect" class="field"><option value="">Viloyatni tanlang</option></select>
+      <label for="districtInput">Tuman yoki shahar</label><input id="districtInput" class="field" placeholder="Tuman yoki shahar nomi">
+      <button class="btn" id="saveRegion" style="margin-top:10px">Hududni saqlash</button><p id="regionMessage" class="sub"></p>
+    </div>
+    <div class="card section">
+      <h3>🙋 Mening profilim</h3><p class="sub">Ism-familiyangizni kiriting.</p><input id="nameInput" class="field" placeholder="Ism-familiyangiz"><button class="btn" id="saveName" style="margin-top:9px">Saqlash</button>
+      <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><b>Qatnashuvlarim: <span id="myAttendance">0</span></b>
+    </div>
+    <div class="card section">
+      <h3>🔐 Administrator kirishi</h3><input id="adminPassword" class="field" type="password" placeholder="Administrator paroli"><button class="btn" id="adminLoginBtn" style="margin-top:9px">Kirish</button><p id="adminMessage" class="sub"></p>
+    </div>
+  </section>
 
-<section class="section page" id="cemeteriesPage">
-<div class="section-head"><h3>Qabristonlar</h3><button class="btn" id="addCemeteryBtn">+ Joy qo‘shish</button></div>
-<div class="directory-list" id="cemeteryList"></div>
-</section>
-
-<section class="section page" id="eventsPage">
-<div class="section-head"><h3>Hashar tadbirlari</h3><button class="btn" id="addEventBtn">+ Hashar yaratish</button></div>
-<div id="eventsList" class="directory-list"></div>
-</section>
-
-<section class="section page" id="galleryPage">
-<div class="section-head"><h3>Ezgu ishlar galereyasi</h3><span class="sub">Surat qo‘shish</span></div>
-<div class="card">
-<input id="photoInput" type="file" accept="image/*" multiple class="field">
-<p class="sub">Tanlangan suratlar ushbu qurilmada vaqtincha ko‘rinadi. Umumiy galereya uchun bulutli saqlash bazasi kerak.</p>
-</div>
-<div class="gallery section" id="galleryGrid">
-<div class="photo"><span class="placeholder">🕌</span></div>
-<div class="photo"><span class="placeholder">🧹</span></div>
-<div class="photo"><span class="placeholder">🤝</span></div>
-</div>
-</section>
-
-<section class="section page" id="profilePage">
-<div class="card">
-<h3>📍 Hududingizni tanlang</h3>
-<label>Viloyat</label>
-<select id="regionSelect" class="field">
-<option value="">Viloyatni tanlang</option>
-<option>Andijon</option><option>Buxoro</option><option>Farg‘ona</option>
-<option>Jizzax</option><option>Namangan</option><option>Navoiy</option>
-<option>Qashqadaryo</option><option>Samarqand</option><option>Sirdaryo</option>
-<option>Surxondaryo</option><option>Toshkent viloyati</option>
-<option>Xorazm</option><option>Qoraqalpog‘iston Respublikasi</option>
-<option>Toshkent shahri</option>
-</select>
-<label>Tuman yoki shahar</label>
-<input id="districtInput" class="field" placeholder="Tuman yoki shahar nomi">
-<button class="btn" id="saveRegion">Hududni saqlash</button>
-<p id="regionMessage" class="sub"></p>
-</div>
-
-<div class="section-head"><h3>Mening ishtirokim</h3></div>
-<div class="card">
-<div style="font-size:36px">🙋</div>
-<h3 id="profileName">Ko‘ngilli</h3>
-<p class="sub">Ismingizni kiriting.</p>
-<input class="field" id="nameInput" placeholder="Ism-familiyangiz">
-<div class="actions"><button class="btn" id="saveName">Saqlash</button></div>
-<hr style="border:0;border-top:1px solid var(--line);margin:17px 0">
-<b>Qatnashuvlarim: <span id="myAttendance">0</span></b>
-</div>
-
-<div class="notice">Administratorlar va umumiy ma’lumotlar bazasi server orqali alohida himoyalanishi kerak.</div>
-
-<div class="card">
-<h3>🔐 Administrator kirishi</h3>
-<input id="adminPassword" class="field" type="password" placeholder="Maxsus parol">
-<button class="btn" id="adminLoginBtn">Kirish</button>
-<p id="adminMessage" class="sub"></p>
-</div>
-</section>
-
-<section class="section page" id="adminPage">
-<div class="section-head"><h3>Administrator bo‘limi</h3></div>
-<div class="card">
-<b>Demo boshqaruv</b>
-<p class="sub">Bu sinov boshqaruvi. Haqiqiy admin huquqi server orqali himoyalanishi shart.</p>
-<div class="actions">
-<button class="btn" id="exportBtn">Ma’lumotlarni yuklab olish</button>
-<button class="btn outline" id="resetBtn">Sinov ma’lumotlarini tiklash</button>
-</div>
-</div>
-</section>
-<div class="card section">
-  <h3>🎙️ Ovozli xabar boshqaruvi</h3>
-  <p class="sub">Ko‘ngillilarga ovozli e’lon yuboring.</p>
-
-  <div class="actions">
-    <button class="btn" id="startVoiceBtn">🎙️ Ovoz yozish</button>
-    <button class="btn danger" id="stopVoiceBtn" disabled>⏹ To‘xtatish</button>
-  </div>
-
-  <audio id="voicePreview" controls style="width:100%;display:none"></audio>
-
-  <div class="actions">
-    <button class="btn" id="publishVoiceBtn" disabled>📢 Hammaga e’lon qilish</button>
-    <button class="btn danger" id="deleteVoiceBtn">🗑 O‘chirish</button>
-  </div>
-
-  <p class="sub" id="voiceStatus">Ovoz yozishga tayyor.</p>
-</div>
-<div class="footer-note">Xolis Xizmat • Ezgu niyat, xolis xizmat</div>
+  <section class="section page" id="adminPage">
+    <div class="section-head"><h3>⚙️ Administrator paneli</h3><button class="btn danger" id="adminLogoutBtn">Chiqish</button></div>
+    <div class="card">
+      <b>Ma’lumotlarni boshqarish</b><p class="sub">Bu qurilmadagi sinov ma’lumotlari.</p>
+      <div class="actions"><button class="btn" id="exportBtn">Ma’lumotlarni yuklab olish</button><button class="btn outline" id="resetBtn">Sinov ma’lumotlarini tiklash</button></div>
+    </div>
+    <div class="card section">
+      <h3>🎙️ Ovozli xabar</h3><p class="sub">Ovoz yozib, bosh sahifada e’lon qiling.</p>
+      <div class="actions"><button class="btn" id="startVoiceBtn">🎙️ Ovoz yozish</button><button class="btn danger" id="stopVoiceBtn" disabled>⏹ To‘xtatish</button></div>
+      <audio id="voicePreview" controls class="hidden" style="width:100%;margin-top:10px"></audio>
+      <div class="actions"><button class="btn" id="publishVoiceBtn" disabled>📢 E’lon qilish</button><button class="btn danger" id="deleteVoiceBtn">🗑 O‘chirish</button></div><p id="voiceStatus" class="sub">Ovoz yozishga tayyor.</p>
+    </div>
+    <div class="card section"><h3>📋 Eslatmalar</h3><p class="sub">Hashar eslatmasi foydalanuvchi qurilmasida ishlaydi. Sayt yopiq bo‘lsa, oddiy brauzer budilnigi jiringlashiga kafolat yo‘q.</p><button class="btn secondary" id="testNotifyBtn">Bildirishnomani sinash</button></div>
+  </section>
+  <div class="footer-note">Xolis Xizmat • Ezgu niyat, xolis xizmat</div>
 </main>
 
-<!-- ESKI PASTKI MENYU SAQLANDI -->
-<nav class="bottom">
-<button class="nav active" data-page="home"><span>⌂</span>Bosh sahifa</button>
-<button class="nav" data-page="mosques"><span>🕌</span>Masjidlar</button>
-<button class="nav" data-page="events"><span>🧹</span>Hasharlar</button>
-<button class="nav" data-page="gallery"><span>▧</span>Galereya</button>
-<button class="nav" data-page="profile"><span>♙</span>Profil</button>
+<nav class="bottom" aria-label="Asosiy menyu">
+  <button class="nav active" data-page="home"><span>⌂</span>Bosh sahifa</button>
+  <button class="nav" data-page="mosques"><span>🕌</span>Masjidlar</button>
+  <button class="nav" data-page="events"><span>🧹</span>Hasharlar</button>
+  <button class="nav" data-page="gallery"><span>▧</span>Galereya</button>
+  <button class="nav" data-page="profile"><span>♙</span>Profil</button>
 </nav>
 </div>
 
-<div class="modal-back" id="modalBack">
-<div class="modal">
-<button class="modal-close" id="closeModal">Yopish ✕</button>
-<div id="modalBody"></div>
-</div>
-</div>
+<div class="modal-back" id="modalBack"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Bo‘lim</h3><button class="modal-close" id="closeModal">Yopish ✕</button></div><div id="modalBody"></div></div></div>
 
 <script>
 "use strict";
-
-const initial={
-mosques:[
-{id:1,name:"Qumtepa Moyi Muborak masjidi",region:"Farg‘ona viloyati, Marg‘ilon",address:"Qumtepa, Marg‘ilon",type:"mosque"},
-{id:2,name:"Markaziy jome masjidi",region:"Farg‘ona viloyati",address:"Farg‘ona",type:"mosque"}
-],
-cemeteries:[
-{id:3,name:"Qumtepa qabristoni",region:"Farg‘ona viloyati, Marg‘ilon",address:"Qumtepa, Marg‘ilon",type:"cemetery"}
-],
-events:[
-{id:10,title:"Masjid atrofini obodonlashtirish hashari",place:"Qumtepa Moyi Muborak masjidi",date:"2026-12-20",time:"08:00",details:"Masjid hovlisi va atrofini tozalash. O‘zingiz bilan qo‘lqop olib keling.",yes:0,no:0,likes:0}
-],
-name:""
-};
-
-function clone(obj){return JSON.parse(JSON.stringify(obj));}
-
-function readData(){
-try{
-const saved=JSON.parse(localStorage.getItem("xolisData"));
-if(!saved)return clone(initial);
-return{
-mosques:Array.isArray(saved.mosques)?saved.mosques:clone(initial.mosques),
-cemeteries:Array.isArray(saved.cemeteries)?saved.cemeteries:clone(initial.cemeteries),
-events:Array.isArray(saved.events)?saved.events.map(e=>({
-...e,
-title:e.title||e.mosque||"Hashar",
-place:e.place||e.mosque||"",
-yes:Number(e.yes)||0,
-no:Number(e.no)||0,
-likes:Number(e.likes)||0
-})):clone(initial.events),
-name:saved.name||""
-};
-}catch(e){return clone(initial);}
-}
-
-let data=readData();
-let myVotes={};
-try{myVotes=JSON.parse(localStorage.getItem("xolisVotes")||"{}")||{};}catch(e){myVotes={};}
-
 const $=id=>document.getElementById(id);
-
+const REGIONS=["Andijon","Buxoro","Farg‘ona","Jizzax","Namangan","Navoiy","Qashqadaryo","Samarqand","Sirdaryo","Surxondaryo","Toshkent viloyati","Xorazm","Qoraqalpog‘iston Respublikasi","Toshkent shahri"];
+const KEY="xolisData_v3", VOTE_KEY="xolisVotes_v3", SESSION_KEY="xolisAdminSession_v3";
+const initial={
+ mosques:[{id:1,name:"Qumtepa Moyi Muborak masjidi",region:"Farg‘ona viloyati, Marg‘ilon",district:"Marg‘ilon",address:"Qumtepa, Marg‘ilon",type:"mosque"},{id:2,name:"Markaziy jome masjidi",region:"Farg‘ona viloyati",district:"Farg‘ona",address:"Farg‘ona shahri",type:"mosque"}],
+ cemeteries:[{id:3,name:"Qumtepa qabristoni",region:"Farg‘ona viloyati, Marg‘ilon",district:"Marg‘ilon",address:"Qumtepa, Marg‘ilon",type:"cemetery"}],
+ events:[{id:10,title:"Masjid atrofini obodonlashtirish hashari",place:"Qumtepa Moyi Muborak masjidi",date:"2026-12-20",time:"08:00",details:"Masjid hovlisi va atrofini tozalash. O‘zingiz bilan qo‘lqop olib keling.",yes:0,no:0,likes:0}],
+ name:"",voiceData:"",voiceType:""
+};
+const clone=o=>JSON.parse(JSON.stringify(o));
+function safeRead(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):clone(fallback)}catch(e){return clone(fallback)}}
+let data=safeRead(KEY,initial);
+if(!data||typeof data!=="object")data=clone(initial);
+data.mosques=Array.isArray(data.mosques)?data.mosques:clone(initial.mosques);
+data.cemeteries=Array.isArray(data.cemeteries)?data.cemeteries:clone(initial.cemeteries);
+data.events=Array.isArray(data.events)?data.events.map(e=>({...e,title:e.title||"Hashar",place:e.place||"",yes:Number(e.yes)||0,no:Number(e.no)||0,likes:Number(e.likes)||0})):clone(initial.events);
+data.name=data.name||"";
+data.voiceData=data.voiceData||"";
+data.voiceType=data.voiceType||"";
+let myVotes=safeRead(VOTE_KEY,{});
+let galleryItems=[];
+let recorder=null,recordedBlob=null,recordChunks=[];
+let alarmTimer=null;
 function save(){
-try{
-localStorage.setItem("xolisData",JSON.stringify(data));
-}catch(e){
-alert("Saqlash uchun qurilma xotirasi yetarli emas.");
+ try{localStorage.setItem(KEY,JSON.stringify(data));return true}
+ catch(e){alert("Ma’lumotni saqlab bo‘lmadi. Qurilmadagi sayt xotirasi to‘lgan bo‘lishi mumkin. Katta suratlarni galereyaga emas, bulutli xotiraga yuklash kerak.");return false}
 }
-}
-
-function esc(s){
-return String(s??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
-}
-
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function showPage(page){
-const target=$(page+"Page");
-if(!target)return;
-document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
-target.classList.add("active");
-document.querySelectorAll(".nav").forEach(x=>{
-x.classList.toggle("active",x.dataset.page===page);
-});
-window.scrollTo({top:0,behavior:"smooth"});
-render();
+ const target=$(page+"Page");if(!target)return;
+ if(page==="admin"&&!isAdmin()){showPage("profile");$("adminMessage").textContent="Avval administrator sifatida kiring.";return}
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ target.classList.add("active");
+ document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===page));
+ window.scrollTo({top:0,behavior:"smooth"});render();
 }
-
-document.querySelectorAll("[data-page]").forEach(b=>{
-b.onclick=()=>showPage(b.dataset.page);
-});
-
-document.querySelectorAll("[data-go]").forEach(b=>{
-b.onclick=()=>showPage(b.dataset.go);
-});
-
-function mapsUrl(address){
-return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(address);
-}
-
-function placeCard(p){
-const address=p.address||p.name;
-return `<div class="place">
-<div class="place-icon">${p.type==="cemetery"?"🌳":"🕌"}</div>
-<div class="place-info">
-<b>${esc(p.name)}</b>
-<small>${esc([p.region,p.district,p.address].filter(Boolean).join(" · ")||"Manzil kiritilmagan")}</small>
-</div>
-<div class="place-actions">
-<button class="btn secondary" onclick="window.open('${mapsUrl(address)}','_blank')">Xarita</button>
-</div>
-</div>`;
-}
-
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
+$("settingsBtn").onclick=()=>showPage("profile");
+$("notificationBtn").onclick=()=>{showPage("profile");alert("Hashar eslatmalarini profil va hashar bo‘limidan sozlashingiz mumkin.")};
+function mapsUrl(address){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(address||"O‘zbekiston")}
 function eventCard(e){
-return `<div class="card">
-<div class="event">
-<div>
-<span class="tag">HASHAR</span>
-<h4>${esc(e.title)}</h4>
-<p>📍 ${esc(e.place)}<br>
-📅 ${esc(e.date)} · ${esc(e.time)}<br>
-${esc(e.details||"")}</p>
-</div>
-<div class="event-side">
-<strong>🙋 ${e.yes}</strong><small>boraman</small>
-</div>
-</div>
-<div class="actions">
-<button class="btn" onclick="vote(${Number(e.id)},'yes')">Boraman</button>
-<button class="btn outline" onclick="vote(${Number(e.id)},'no')">Bora olmayman</button>
-<button class="btn like" onclick="like(${Number(e.id)})">♥ ${e.likes}</button>
-<button class="btn secondary" onclick="window.open('${mapsUrl(e.place)}','_blank')">Yo‘lni ko‘rish</button>
-</div>
-<div class="sub" style="margin-top:9px">Bora olmayman: ${e.no} · Javoblar ushbu qurilmada saqlanadi.</div>
-</div>`;
+ const voted=myVotes[e.id]||"";
+ return `<article class="card">
+ <div class="event"><div><span class="tag">HASHAR</span><h4>${esc(e.title)}</h4><p>📍 ${esc(e.place)}<br>📅 ${esc(e.date)} · ${esc(e.time)}<br>${esc(e.details||"")}</p></div><div class="event-side"><strong>🙋 ${Number(e.yes)||0}</strong><small>boraman</small></div></div>
+ <div class="actions"><button class="btn ${voted==="yes"?"gold":""}" onclick="vote(${Number(e.id)},'yes')">${voted==="yes"?"✓ Boraman":"Boraman"}</button><button class="btn outline ${voted==="no"?"gold":""}" onclick="vote(${Number(e.id)},'no')">${voted==="no"?"✓ Bora olmayman":"Bora olmayman"}</button><button class="btn secondary" onclick="setReminder(${Number(e.id)})">⏰ Eslatma</button><button class="btn outline" onclick="window.open('${mapsUrl(e.place)}','_blank','noopener')">Yo‘lni ko‘rish</button></div>
+ <p class="sub" style="margin:9px 0 0">Bora olmayman: ${Number(e.no)||0} · Jami javob: ${(Number(e.yes)||0)+(Number(e.no)||0)}</p>
+ ${isAdmin()?`<div class="actions"><button class="btn outline" onclick="editEvent(${Number(e.id)})">Tahrirlash</button><button class="btn danger" onclick="deleteEvent(${Number(e.id)})">O‘chirish</button></div>`:""}
+ </article>`;
 }
-
+function placeCard(p){return `<div class="place"><div class="place-icon">${p.type==="cemetery"?"🌳":"🕌"}</div><div class="place-info"><b>${esc(p.name)}</b><small>${esc([p.region,p.district,p.address].filter(Boolean).join(" · ")||"Manzil kiritilmagan")}</small></div><div class="place-actions"><button class="btn secondary" onclick="window.open('${mapsUrl(p.address||p.name)}','_blank','noopener')">Xarita</button>${isAdmin()?`<button class="btn danger" onclick="deletePlace('${p.type}',${Number(p.id)})">✕</button>`:""}</div></div>`}
 function render(){
-$("mosqueList").innerHTML=data.mosques.map(placeCard).join("")||'<div class="empty">Hozircha masjid kiritilmagan.</div>';
-$("cemeteryList").innerHTML=data.cemeteries.map(placeCard).join("")||'<div class="empty">Hozircha qabriston kiritilmagan.</div>';
-$("eventsList").innerHTML=data.events.map(eventCard).join("")||'<div class="empty">Hozircha hashar yo‘q.</div>';
-$("homeEvent").innerHTML=data.events.length?eventCard(data.events[0]):'<div class="card empty">Hozircha tadbir yo‘q.</div>';
-
-$("mosqueCount").textContent=data.mosques.length;
-$("cemeteryCount").textContent=data.cemeteries.length;
-$("eventCount").textContent=data.events.length;
-$("volunteerCount").textContent=data.events.reduce((n,e)=>n+(Number(e.yes)||0),0);
-$("profileName").textContent=data.name||"Ko‘ngilli";
-$("nameInput").value=data.name||"";
-$("myAttendance").textContent=Object.values(myVotes).filter(v=>v==="yes").length;
+ $("mosqueList").innerHTML=data.mosques.map(placeCard).join("")||'<div class="empty">Hozircha masjid kiritilmagan.</div>';
+ $("cemeteryList").innerHTML=data.cemeteries.map(placeCard).join("")||'<div class="empty">Hozircha qabriston kiritilmagan.</div>';
+ $("eventsList").innerHTML=data.events.map(eventCard).join("")||'<div class="empty">Hozircha hashar e’loni yo‘q.</div>';
+ $("homeEvent").innerHTML=data.events.length?eventCard(data.events[0]):'<div class="empty">Hozircha hashar yo‘q.</div>';
+ $("mosqueCount").textContent=data.mosques.length;$("cemeteryCount").textContent=data.cemeteries.length;$("eventCount").textContent=data.events.length;
+ $("volunteerCount").textContent=data.events.reduce((n,e)=>n+(Number(e.yes)||0),0);
+ $("profileName").textContent=data.name||"Ko‘ngilli";$("nameInput").value=data.name||"";
+ $("myAttendance").textContent=Object.values(myVotes).filter(v=>v==="yes").length;
+ $("publicVoiceText").textContent=data.voiceData?"Administrator ovozli e’loni":"Hozircha ovozli xabar yo‘q.";
+ if(data.voiceData){$("publicVoiceAudio").src=data.voiceData;$("publicVoiceAudio").classList.remove("hidden")}else{$("publicVoiceAudio").removeAttribute("src");$("publicVoiceAudio").classList.add("hidden")}
+ renderGallery();
 }
-
 window.vote=(id,v)=>{
-const e=data.events.find(x=>Number(x.id)===Number(id));
-if(!e)return;
-const old=myVotes[id];
-if(old===v){
-alert("Siz bu javobni oldin belgilagansiz.");
-return;
-}
-if(old==="yes")e.yes=Math.max(0,e.yes-1);
-if(old==="no")e.no=Math.max(0,e.no-1);
-e[v]=(Number(e[v])||0)+1;
-myVotes[id]=v;
-localStorage.setItem("xolisVotes",JSON.stringify(myVotes));
-save();
-render();
+ const e=data.events.find(x=>Number(x.id)===Number(id));if(!e)return;
+ const old=myVotes[id];if(old===v){alert("Siz bu javobni allaqachon belgilagansiz.");return}
+ if(old==="yes")e.yes=Math.max(0,e.yes-1);if(old==="no")e.no=Math.max(0,e.no-1);
+ e[v]=(Number(e[v])||0)+1;myVotes[id]=v;
+ try{localStorage.setItem(VOTE_KEY,JSON.stringify(myVotes))}catch(err){}
+ save();render();
 };
-
-window.like=id=>{
-const e=data.events.find(x=>Number(x.id)===Number(id));
-if(!e)return;
-e.likes=(Number(e.likes)||0)+1;
-save();
-render();
+window.setReminder=async id=>{
+ const e=data.events.find(x=>Number(x.id)===Number(id));if(!e)return;
+ const raw=prompt("Hashardan necha daqiqa oldin eslatay? Masalan: 60", "60");if(raw===null)return;
+ const mins=Number(raw);if(!Number.isFinite(mins)||mins<0||mins>10080){alert("0 dan 10080 gacha daqiqa kiriting.");return}
+ const when=new Date(e.date+"T"+(e.time||"08:00")+":00").getTime()-mins*60000;
+ if(when<=Date.now()){alert("Tanlangan eslatma vaqti o‘tib ketgan. Boshqa vaqt tanlang.");return}
+ try{if("Notification"in window&&Notification.permission==="default")await Notification.requestPermission()}catch(err){}
+ try{localStorage.setItem("xolisReminder_"+id,JSON.stringify({when,title:e.title,place:e.place}))}catch(err){}
+ if(alarmTimer)clearTimeout(alarmTimer);
+ const delay=when-Date.now();
+ if(delay<2147480000){alarmTimer=setTimeout(()=>{try{if("Notification"in window&&Notification.permission==="granted")new Notification("Xolis Xizmat — Hashar",{body:e.title+" · "+e.place});else alert("Hashar eslatmasi: "+e.title)}catch(err){alert("Hashar eslatmasi: "+e.title)}},delay)}
+ alert("Eslatma ushbu qurilmaga qo‘yildi. Sayt yopilsa yoki telefon cheklov qo‘ysa, bildirishnoma yetib kelmasligi mumkin.");
 };
-
-function modal(title,body){
-$("modalBody").innerHTML=`<h3>${esc(title)}</h3>${body}`;
-$("modalBack").classList.add("show");
-}
-
-$("closeModal").onclick=()=>$("modalBack").classList.remove("show");
-
-$("modalBack").onclick=e=>{
-if(e.target===$("modalBack"))$("modalBack").classList.remove("show");
+window.editEvent=id=>{
+ const e=data.events.find(x=>Number(x.id)===Number(id));if(!e)return;
+ modal("Hasharni tahrirlash",`<form id="eventForm" class="form-grid"><input class="field full" name="title" value="${esc(e.title)}" required placeholder="Hashar nomi"><input class="field full" name="place" value="${esc(e.place)}" required placeholder="Manzil"><input class="field" name="date" type="date" value="${esc(e.date)}" required><input class="field" name="time" type="time" value="${esc(e.time)}"><textarea class="field full" name="details">${esc(e.details||"")}</textarea><button class="btn full" type="submit">O‘zgarishni saqlash</button></form>`);
+ $("eventForm").onsubmit=ev=>{ev.preventDefault();const f=new FormData(ev.target);Object.assign(e,{title:f.get("title").trim(),place:f.get("place").trim(),date:f.get("date"),time:f.get("time"),details:f.get("details").trim()});save();closeModal();render()};
 };
-
-const regions=[
-"Andijon","Buxoro","Farg‘ona","Jizzax","Namangan","Navoiy",
-"Qashqadaryo","Samarqand","Sirdaryo","Surxondaryo",
-"Toshkent viloyati","Xorazm","Qoraqalpog‘iston Respublikasi","Toshkent shahri"
-];
-
+window.deleteEvent=id=>{if(!isAdmin())return;if(!confirm("Hashar e’lonini o‘chirasizmi?"))return;data.events=data.events.filter(e=>Number(e.id)!==Number(id));save();render()};
+window.deletePlace=(type,id)=>{if(!isAdmin())return;if(!confirm("Ushbu yozuvni o‘chirasizmi?"))return;const k=type==="cemetery"?"cemeteries":"mosques";data[k]=data[k].filter(p=>Number(p.id)!==Number(id));save();render()};
+function modal(title,body){$("modalTitle").textContent=title;$("modalBody").innerHTML=body;$("modalBack").classList.add("show")}
+function closeModal(){$("modalBack").classList.remove("show")}
+$("closeModal").onclick=closeModal;$("modalBack").onclick=e=>{if(e.target===$("modalBack"))closeModal()};
 function addPlace(type){
-const options=regions.map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join("");
-modal(type==="cemetery"?"Qabriston qo‘shish":"Masjid qo‘shish",
-`<form id="placeForm" class="form-grid">
-<input class="field full" name="name" placeholder="Nomi" required>
-<select class="field full" name="region" required>
-<option value="">Viloyatni tanlang</option>${options}
-</select>
-<input class="field full" name="district" placeholder="Tuman yoki shahar" required>
-<input class="field full" name="address" placeholder="To‘liq manzil">
-<button class="btn field full" type="submit">Saqlash</button>
-</form>`);
-
-$("placeForm").onsubmit=e=>{
-e.preventDefault();
-const f=new FormData(e.target);
-const region=f.get("region");
-const district=f.get("district").trim();
-const list=type==="cemetery"?"cemeteries":"mosques";
-data[list].push({
-id:Date.now(),
-name:f.get("name").trim(),
-region,
-district,
-address:f.get("address").trim(),
-type
-});
-save();
-$("modalBack").classList.remove("show");
-render();
-};
+ const opts=REGIONS.map(r=>`<option>${esc(r)}</option>`).join("");
+ modal(type==="cemetery"?"Qabriston qo‘shish":"Masjid qo‘shish",`<form id="placeForm" class="form-grid"><input class="field full" name="name" placeholder="Nomi" required><select class="field full" name="region" required><option value="">Viloyatni tanlang</option>${opts}</select><input class="field full" name="district" placeholder="Tuman yoki shahar" required><input class="field full" name="address" placeholder="To‘liq manzil"><button class="btn full" type="submit">Saqlash</button></form>`);
+ $("placeForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const k=type==="cemetery"?"cemeteries":"mosques";data[k].push({id:Date.now(),name:f.get("name").trim(),region:f.get("region"),district:f.get("district").trim(),address:f.get("address").trim(),type});if(save()){closeModal();render()}};
 }
-
-$("addMosqueBtn").onclick=()=>addPlace("mosque");
-$("addCemeteryBtn").onclick=()=>addPlace("cemetery");
-
+$("addMosqueBtn").onclick=()=>addPlace("mosque");$("addCemeteryBtn").onclick=()=>addPlace("cemetery");
 $("addEventBtn").onclick=()=>{
-modal("Hashar yaratish",
-`<form id="eventForm" class="form-grid">
-<input class="field full" name="title" placeholder="Hashar nomi" required>
-<input class="field full" name="place" placeholder="Manzil / masjid nomi" required>
-<input class="field" name="date" type="date" required>
-<input class="field" name="time" type="time" value="08:00">
-<textarea class="field full" name="details" placeholder="Tadbir haqida"></textarea>
-<button class="btn field full" type="submit">Hasharni saqlash</button>
-</form>`);
-
-$("eventForm").onsubmit=e=>{
-e.preventDefault();
-const f=new FormData(e.target);
-data.events.unshift({
-id:Date.now(),
-title:f.get("title").trim(),
-place:f.get("place").trim(),
-date:f.get("date"),
-time:f.get("time"),
-details:f.get("details").trim(),
-yes:0,no:0,likes:0
-});
-save();
-$("modalBack").classList.remove("show");
-render();
+ if(!isAdmin()){showPage("profile");$("adminMessage").textContent="Hashar e’lon qilish uchun administrator bo‘lib kiring.";return}
+ modal("Hashar yaratish",`<form id="eventForm" class="form-grid"><input class="field full" name="title" placeholder="Hashar nomi" required><input class="field full" name="place" placeholder="Manzil / masjid nomi" required><input class="field" name="date" type="date" min="${new Date().toISOString().slice(0,10)}" required><input class="field" name="time" type="time" value="08:00" required><textarea class="field full" name="details" placeholder="Tadbir haqida"></textarea><button class="btn full" type="submit">Hasharni e’lon qilish</button></form>`);
+ $("eventForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);data.events.unshift({id:Date.now(),title:f.get("title").trim(),place:f.get("place").trim(),date:f.get("date"),time:f.get("time"),details:f.get("details").trim(),yes:0,no:0,likes:0});if(save()){closeModal();render();showPage("events")}};
 };
+function isAdmin(){const exp=Number(localStorage.getItem(SESSION_KEY)||0);if(exp>Date.now())return true;localStorage.removeItem(SESSION_KEY);return false}
+function updateAdminUI(){const b=$("adminLoginBtn");if(b)b.textContent=isAdmin()?"Administrator panelini ochish":"Kirish"}
+$("adminLoginBtn").onclick=()=>{
+ if(isAdmin()){showPage("admin");return}
+ const pass=$("adminPassword").value;
+ // Sinov uchun vaqtinchalik parol. Nashrdan oldin Firebase Authentication bilan almashtiring.
+ if(pass==="BOSHADMIN123"){localStorage.setItem(SESSION_KEY,String(Date.now()+8*60*60*1000));$("adminPassword").value="";$("adminMessage").textContent="Xush kelibsiz!";updateAdminUI();showPage("admin")}
+ else $("adminMessage").textContent="Parol noto‘g‘ri.";
 };
-
+$("adminLogoutBtn").onclick=()=>{localStorage.removeItem(SESSION_KEY);updateAdminUI();showPage("home");alert("Administrator hisobidan chiqildi.")};
+$("saveName").onclick=()=>{data.name=$("nameInput").value.trim();if(save()){render();alert("Ism saqlandi.")}};
+$("regionSelect").innerHTML='<option value="">Viloyatni tanlang</option>'+REGIONS.map(r=>`<option>${esc(r)}</option>`).join("");
+$("regionSelect").value=localStorage.getItem("xolisRegion")||"";$("districtInput").value=localStorage.getItem("xolisDistrict")||"";
+$("saveRegion").onclick=()=>{if(!$("regionSelect").value||!$("districtInput").value.trim()){$("regionMessage").textContent="Viloyat va tumanni kiriting.";return}localStorage.setItem("xolisRegion",$("regionSelect").value);localStorage.setItem("xolisDistrict",$("districtInput").value.trim());$("regionMessage").textContent="Hududingiz saqlandi."};
+$("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="xolis-xizmat-malumotlari.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)};
+$("resetBtn").onclick=()=>{if(confirm("Barcha sinov ma’lumotlarini boshlang‘ich holatga qaytarasizmi?")){data=clone(initial);myVotes={};localStorage.removeItem(VOTE_KEY);save();render()}};
+function renderGallery(){const grid=$("galleryGrid");grid.innerHTML=galleryItems.length?galleryItems.map((item,i)=>`<div class="photo"><img src="${item.url}" alt="Ezgu ishlar surati"><button onclick="removePhoto(${i})">✕</button></div>`).join(""):'<div class="empty" style="grid-column:1/-1">Hozircha surat yo‘q. Surat qo‘shish uchun yuqoridan tanlang.</div>'}
+window.removePhoto=i=>{if(!confirm("Suratni galereyadan olib tashlaysizmi?"))return;const item=galleryItems.splice(i,1)[0];if(item?.url)URL.revokeObjectURL(item.url);renderGallery()};
 $("photoInput").onchange=e=>{
-for(const file of [...e.target.files]){
-if(!file.type.startsWith("image/"))continue;
-const url=URL.createObjectURL(file);
-const el=document.createElement("div");
-el.className="photo";
-const img=document.createElement("img");
-img.src=url;
-el.appendChild(img);
-$("galleryGrid").prepend(el);
-}
+ const files=[...e.target.files||[]];let accepted=0;
+ for(const file of files){if(!file.type.startsWith("image/"))continue;if(file.size>8*1024*1024){alert(file.name+" 8 MB dan katta, o‘tkazib yuborildi.");continue}const url=URL.createObjectURL(file);galleryItems.unshift({url,name:file.name});accepted++}
+ renderGallery();e.target.value="";if(accepted)alert("Suratlar hozircha shu ilova ochiq turgan vaqt davomida ko‘rinadi. Doimiy va umumiy saqlash uchun bulutli galereya ulanishi kerak.");
 };
-
-$("saveName").onclick=()=>{
-data.name=$("nameInput").value.trim();
-save();
-render();
-alert("Ism saqlandi.");
+$("startVoiceBtn").onclick=async()=>{
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){$("voiceStatus").textContent="Bu brauzerda ovoz yozish qo‘llab-quvvatlanmaydi.";return}
+ try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});recordChunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>{if(e.data.size)recordChunks.push(e.data)};recorder.onstop=()=>{recordedBlob=new Blob(recordChunks,{type:recorder.mimeType||"audio/webm"});const url=URL.createObjectURL(recordedBlob);$("voicePreview").src=url;$("voicePreview").classList.remove("hidden");$("publishVoiceBtn").disabled=false;stream.getTracks().forEach(t=>t.stop());$("voiceStatus").textContent="Ovoz yozildi. E’lon qilishni bosing."};recorder.start();$("startVoiceBtn").disabled=true;$("stopVoiceBtn").disabled=false;$("voiceStatus").textContent="Ovoz yozilmoqda..."}catch(err){$("voiceStatus").textContent="Mikrofon ruxsati berilmadi yoki ishlamayapti."}
 };
-
-$("exportBtn").onclick=()=>{
-const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");
-a.href=url;
-a.download="xolis-xizmat-malumotlari.json";
-a.click();
-setTimeout(()=>URL.revokeObjectURL(url),1000);
+$("stopVoiceBtn").onclick=()=>{if(recorder&&recorder.state!=="inactive"){recorder.stop();$("startVoiceBtn").disabled=false;$("stopVoiceBtn").disabled=true}};
+$("publishVoiceBtn").onclick=()=>{
+ if(!recordedBlob)return;
+ if(recordedBlob.size>3*1024*1024){alert("Ovozli fayl 3 MB dan katta. Qisqaroq yozing.");return}
+ const reader=new FileReader();reader.onload=()=>{data.voiceData=reader.result;data.voiceType=recordedBlob.type;if(save()){render();$("voiceStatus").textContent="Ovozli xabar ushbu qurilmada e’lon qilindi."}};reader.readAsDataURL(recordedBlob);
 };
-
-$("resetBtn").onclick=()=>{
-if(confirm("Sinov ma’lumotlarini qayta tiklaysizmi?")){
-data=clone(initial);
-myVotes={};
-localStorage.removeItem("xolisVotes");
-save();
-render();
+$("deleteVoiceBtn").onclick=()=>{if(!confirm("Ovozli xabarni o‘chirasizmi?"))return;data.voiceData="";data.voiceType="";save();render();$("voicePreview").classList.add("hidden");$("publishVoiceBtn").disabled=true;$("voiceStatus").textContent="Ovozli xabar o‘chirildi."};
+$("testNotifyBtn").onclick=async()=>{if(!("Notification"in window)){alert("Bu brauzer bildirishnomalarni qo‘llamaydi.");return}try{const p=await Notification.requestPermission();if(p==="granted")new Notification("Xolis Xizmat",{body:"Bildirishnoma ishlayapti."});else alert("Bildirishnoma ruxsati berilmadi.")}catch(e){alert("Bildirishnomani yoqib bo‘lmadi.")}};
+function loadStoredReminders(){
+ try{for(const k of Object.keys(localStorage)){if(!k.startsWith("xolisReminder_"))continue;const r=JSON.parse(localStorage.getItem(k));if(r.when>Date.now()&&r.when-Date.now()<2147480000){setTimeout(()=>{try{if("Notification"in window&&Notification.permission==="granted")new Notification("Xolis Xizmat — Hashar",{body:r.title+" · "+r.place});else alert("Hashar eslatmasi: "+r.title)}catch(e){}},r.when-Date.now())}}}catch(e){}
 }
-
-const ADMIN_SESSION_KEY = "xolisAdminSession";
-
-function isAdminLoggedIn(){
-  const expires = Number(localStorage.getItem(ADMIN_SESSION_KEY));
-  if(expires && expires > Date.now()) return true;
-
-  localStorage.removeItem(ADMIN_SESSION_KEY);
-  return false;
+function init(){
+ render();updateAdminUI();loadStoredReminders();
 }
-
-$("adminLoginBtn").onclick = () => {
-  if(isAdminLoggedIn()){
-    $("adminMessage").textContent = "Xush kelibsiz, administrator!";
-    showPage("admin");
-    return;
-  }
-
-  const password = $("adminPassword").value;
-
-  if(password === "BOSHADMIN123"){
-    const expires = Date.now() + 30*24*60*60*1000;
-    localStorage.setItem(ADMIN_SESSION_KEY, String(expires));
-
-    $("adminPassword").value = "";
-    $("adminMessage").textContent = "Xush kelibsiz, administrator!";
-    showPage("admin");
-  } else {
-    $("adminMessage").textContent = "Parol noto‘g‘ri!";
-  }
-};
-
-(function(){
-const region=$("regionSelect");
-const district=$("districtInput");
-const button=$("saveRegion");
-const message=$("regionMessage");
-
-region.value=localStorage.getItem("xolisRegion")||"";
-district.value=localStorage.getItem("xolisDistrict")||"";
-
-button.onclick=()=>{
-if(!region.value||!district.value.trim()){
-message.textContent="Viloyat va tumanni tanlang!";
-return;
-}
-localStorage.setItem("xolisRegion",region.value);
-localStorage.setItem("xolisDistrict",district.value.trim());
-message.textContent="Hududingiz saqlandi!";
-};
-})();
-
-async function loadCemeteriesGeoJSON(){
-try{
-const response=await fetch("./qabristonlar.geojson");
-if(!response.ok)throw new Error("Fayl topilmadi");
-const geo=await response.json();
-const features=geo.features||[];
-
-const imported=features.map((f,i)=>{
-const p=f.properties||{};
-const name=p.name||p["name:uz"]||p["name:ru"]||p.ref||"Nomsiz qabriston";
-return{
-id:"geo-"+i,
-name,
-region:p.region||p["addr:region"]||p["addr:district"]||"",
-address:p.address||name,
-type:"cemetery"
-};
-});
-
-const existing=new Set(data.cemeteries.map(c=>c.name.trim().toLowerCase()));
-const fresh=imported.filter(c=>!existing.has(c.name.trim().toLowerCase()));
-data.cemeteries.push(...fresh);
-save();
-render();
-console.log("Yuklangan qabristonlar:",fresh.length);
-}catch(error){
-console.log("Qabriston GeoJSON bazasi mavjud emas yoki yuklanmadi:",error.message);
-}
-}
-
-render();
-loadCemeteriesGeoJSON();
+init();
 </script>
-
-<!-- FIREBASE BOSHLANG'ICH ULASHI -->
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-import {getFirestore} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
-
-const firebaseConfig={
-apiKey:"AIzaSyDlUAost4ncJZY4g5VZiWhcmEVAJ7h8wQE",
-authDomain:"xolis-xizmat-84932.firebaseapp.com",
-projectId:"xolis-xizmat-84932",
-storageBucket:"xolis-xizmat-84932.firebasestorage.app",
-messagingSenderId:"920706480381",
-appId:"1:920706480381:web:36876fe9ea96642051a694"
-};
-
-try{
-const app=initializeApp(firebaseConfig);
-const db=getFirestore(app);
-window.firebaseReady=true;
-window.xolisDB=db;
-console.log("Firebase ishga tushdi.");
-}catch(error){
-window.firebaseReady=false;
-console.error("Firebase xatosi:",error);
-}
-</script>
-
 </body>
 </html>
