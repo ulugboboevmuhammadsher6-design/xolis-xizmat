@@ -553,17 +553,36 @@ localStorage.removeItem("xolisVotes");
 save();
 render();
 }
-};
 
-$("adminLoginBtn").onclick=()=>{
-const password=$("adminPassword").value;
-if(password==="BOSHADMIN123"){
-window.xolisAdminLoggedIn = true;
-$("adminMessage").textContent="Xush kelibsiz, Bosh administrator!";
-showPage("admin");
-}else{
-$("adminMessage").textContent="Parol noto‘g‘ri!";
+const ADMIN_SESSION_KEY = "xolisAdminSession";
+
+function isAdminLoggedIn(){
+  const expires = Number(localStorage.getItem(ADMIN_SESSION_KEY));
+  if(expires && expires > Date.now()) return true;
+
+  localStorage.removeItem(ADMIN_SESSION_KEY);
+  return false;
 }
+
+$("adminLoginBtn").onclick = () => {
+  if(isAdminLoggedIn()){
+    $("adminMessage").textContent = "Xush kelibsiz, administrator!";
+    showPage("admin");
+    return;
+  }
+
+  const password = $("adminPassword").value;
+
+  if(password === "BOSHADMIN123"){
+    const expires = Date.now() + 30*24*60*60*1000;
+    localStorage.setItem(ADMIN_SESSION_KEY, String(expires));
+
+    $("adminPassword").value = "";
+    $("adminMessage").textContent = "Xush kelibsiz, administrator!";
+    showPage("admin");
+  } else {
+    $("adminMessage").textContent = "Parol noto‘g‘ri!";
+  }
 };
 
 (function(){
