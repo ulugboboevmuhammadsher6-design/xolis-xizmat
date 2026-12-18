@@ -46,7 +46,6 @@ body{background:radial-gradient(ellipse at 15% 0%,#e3f2e8 0,transparent 38%),lin
 @media(hover:hover){.tile:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(8,75,42,.11);border-color:#c8dfcf}.btn:hover{filter:brightness(1.04)}}
 @media(max-width:650px){.top{padding-top:18px}.hero{min-height:138px}.hero-art{border-radius:22px}.stat{box-shadow:0 5px 14px rgba(8,75,42,.06)}.tile{min-height:116px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-
 </style>
 </head>
 <body>
@@ -267,7 +266,6 @@ function updateAdminUI(){const b=$("adminLoginBtn");if(b)b.textContent=isAdmin()
 $("adminLoginBtn").onclick=()=>{
  if(isAdmin()){showPage("admin");return}
  const pass=$("adminPassword").value;
- // Sinov uchun vaqtinchalik parol. Nashrdan oldin Firebase Authentication bilan almashtiring.
  if(pass==="BOSHADMIN123"){localStorage.setItem(SESSION_KEY,String(Date.now()+8*60*60*1000));$("adminPassword").value="";$("adminMessage").textContent="Xush kelibsiz!";updateAdminUI();showPage("admin")}
  else $("adminMessage").textContent="Parol noto‘g‘ri.";
 };
@@ -305,7 +303,5 @@ function init(){
 }
 init();
 </script>
-  
-  </script>
 </body>
 </html>
