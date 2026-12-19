@@ -60,6 +60,7 @@
     }
     button:hover { background: var(--accent-dark); }
     button.secondary { background: #e2e8f0; color: var(--text); }
+    button.danger { background: --text); }
     button.danger { background: var(--danger); color: #fff; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .badge {
@@ -71,6 +72,7 @@
       color: var(--accent-dark);
       font-weight: 600;
     }
+    .badge-type { background: #fee2e2; color: #991b1b; }
     .item {
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -95,19 +97,16 @@
   </header>
 
   <main class="container">
-    <!-- KIRISH OYNASI -->
+    <!-- KIRISH OYNASI (Parol ekranda ko'rinmaydi) -->
     <section id="loginCard" class="card">
       <h2>Tizimga kirish</h2>
-      <p class="meta">Bir marta kirganingizdan keyin sessiya saqlanib qoladi.</p>
+      <p class="meta">Kirish ma’lumotlarini kiriting.</p>
       <div id="loginError" class="error hidden"></div>
       <label for="loginInput">Login</label>
-      <input id="loginInput" type="text" placeholder="Masalan: boshadmin yoki fargona_admin" autocomplete="username" />
+      <input id="loginInput" type="text" placeholder="Login" autocomplete="username" />
       <label for="passwordInput">Parol</label>
       <input id="passwordInput" type="password" placeholder="Parol" autocomplete="current-password" />
       <button id="loginBtn" type="button">Kirish</button>
-      <p class="meta" style="margin-top:10px;">
-        Standart Bosh admin: <b>boshadmin</b> / <b>1234</b>
-      </p>
     </section>
 
     <!-- ASOSIY PANEL -->
@@ -143,9 +142,17 @@
         <div id="adminsList"></div>
       </div>
 
-      <!-- XABAR VA OVOZLI XABAR JOYLASH -->
+      <!-- XABAR VA OVOZLI XABAR JOYLASH (Masjid / Hashar / Umumiy) -->
       <div class="card">
-        <h2>Xabar va ovozli xabar joylash</h2>
+        <h2>E’lon va ovozli xabar joylash</h2>
+        
+        <label for="postType">E’lon turi</label>
+        <select id="postType">
+          <option value="Umumiy">Umumiy e’lon</option>
+          <option value="Masjid">Masjid yangiligi / Taqvim</option>
+          <option value="Hashar">Hashar e’loni</option>
+        </select>
+
         <div id="postRegionWrap">
           <label for="postRegion">Viloyat</label>
           <select id="postRegion">
@@ -166,8 +173,15 @@
             <option value="Qoraqalpog‘iston">Qoraqalpog‘iston</option>
           </select>
         </div>
-        <label for="postText">Matnli e’lon / izoh</label>
-        <textarea id="postText" rows="3" placeholder="Hashar yoki xizmat haqida ma’lumot..."></textarea>
+
+        <label for="postVenue">Manzil / Masjid nomi</label>
+        <input id="postVenue" type="text" placeholder="Masalan: Farg'ona shahri, 'Al-Farg'oniy' masjidi" />
+
+        <label for="postDateTime">Sana va vaqt</label>
+        <input id="postDateTime" type="text" placeholder="Masalan: 20-dekabr, soat 09:00 da" />
+
+        <label for="postText">Qo‘shimcha matn / Izoh</label>
+        <textarea id="postText" rows="3" placeholder="Tafsilotlar..."></textarea>
 
         <div class="row" style="margin-bottom:10px;">
           <button id="recordBtn" type="button">Mikrofonni yoqish (yozish)</button>
@@ -186,7 +200,13 @@
       <!-- XABARLAR RO'YXATI -->
       <div class="card">
         <div class="row" style="justify-content:space-between; margin-bottom:10px;">
-          <h2 style="margin:0;">Joylangan xabarlar</h2>
+          <h2 style="margin:0;">Joylangan e’lonlar</h2>
+          <select id="filterType" style="width:auto; margin:0;">
+            <option value="ALL">Barcha turlar</option>
+            <option value="Umumiy">Umumiy</option>
+            <option value="Masjid">Masjid</option>
+            <option value="Hashar">Hashar</option>
+          </select>
           <select id="filterRegion" style="width:auto; margin:0;">
             <option value="ALL">Barcha viloyatlar</option>
           </select>
@@ -207,10 +227,10 @@
 
   <script>
     const STORAGE_KEYS = {
-      SESSION: 'xolis_session_v1',
-      ADMINS: 'xolis_admins_v1',
-      POSTS: 'xolis_posts_v1',
-      LOGS: 'xolis_logs_v1'
+      SESSION: 'xolis_session_v2',
+      ADMINS: 'xolis_admins_v2',
+      POSTS: 'xolis_posts_v2',
+      LOGS: 'xolis_logs_v2'
     };
 
     const DEFAULT_SUPER_ADMIN = {
@@ -265,11 +285,15 @@
     const postRegionWrap = document.getElementById('postRegionWrap');
     const postRegion = document.getElementById('postRegion');
     const filterRegion = document.getElementById('filterRegion');
+    const filterType = document.getElementById('filterType');
 
     const recordBtn = document.getElementById('recordBtn');
     const stopBtn = document.getElementById('stopBtn');
     const recStatus = document.getElementById('recStatus');
     const previewAudio = document.getElementById('previewAudio');
+    const postType = document.getElementById('postType');
+    const postVenue = document.getElementById('postVenue');
+    const postDateTime = document.getElementById('postDateTime');
     const postText = document.getElementById('postText');
     const publishBtn = document.getElementById('publishBtn');
     const clearDraftBtn = document.getElementById('clearDraftBtn');
@@ -341,22 +365,32 @@
       let visible = posts;
       if (session.role === 'regional') {
         visible = posts.filter(p => p.region === session.region || p.region === 'Umumiy');
-      } else if (filterRegion.value !== 'ALL') {
-        visible = posts.filter(p => p.region === filterRegion.value);
+      } else {
+        if (filterRegion.value !== 'ALL') {
+          visible = visible.filter(p => p.region === filterRegion.value);
+        }
+      }
+
+      if (filterType.value !== 'ALL') {
+        visible = visible.filter(p => p.type === filterType.value);
       }
 
       if (!visible.length) {
-        el.innerHTML = '<p class="meta">Xabarlar topilmadi.</p>';
+        el.innerHTML = '<p class="meta">E’lonlar topilmadi.</p>';
         return;
       }
 
       el.innerHTML = visible.map(p => `
         <div class="item">
           <div class="meta">
-            <b>${escapeHtml(p.author)}</b> (${p.role === 'super' ? 'Bosh admin' : 'Viloyat admini'}) •
-            <span class="badge">${escapeHtml(p.region)}</span> • ${escapeHtml(p.time)}
+            <b>${escapeHtml(p.author)}</b> (${p.role === 'super' ? 'Bosh admin' : 'Viloyat admini'}) • 
+            <span class="badge">${escapeHtml(p.region)}</span> • 
+            <span class="badge badge-type">${escapeHtml(p.type)}</span> • 
+            ${escapeHtml(p.time)}
           </div>
-          ${p.text ? `<div>${escapeHtml(p.text)}</div>` : ''}
+          ${p.venue ? `<div><strong>Joylashuv:</strong> ${escapeHtml(p.venue)}</div>` : ''}
+          ${p.datetime ? `<div><strong>Vaqti:</strong> ${escapeHtml(p.datetime)}</div>` : ''}
+          ${p.text ? `<div style="margin-top:4px;">${escapeHtml(p.text)}</div>` : ''}
           ${p.audio ? `<audio controls src="${p.audio}"></audio>` : ''}
         </div>
       `).join('');
@@ -482,7 +516,7 @@
       renderLogs();
     });
 
-    // Ovoz yozish (MediaRecorder)
+    // Ovoz yozish
     recordBtn.addEventListener('click', async () => {
       recStatus.textContent = '';
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -529,6 +563,8 @@
     });
 
     function resetDraft() {
+      postVenue.value = '';
+      postDateTime.value = '';
       postText.value = '';
       recordedAudioDataUrl = null;
       previewAudio.removeAttribute('src');
@@ -544,9 +580,13 @@
     publishBtn.addEventListener('click', () => {
       const session = getSession();
       if (!session) return;
+      const type = postType.value;
+      const venue = postVenue.value.trim();
+      const datetime = postDateTime.value.trim();
       const text = postText.value.trim();
-      if (!text && !recordedAudioDataUrl) {
-        postMsg.textContent = 'Matn yozing yoki ovozli xabar yozing.';
+
+      if (!venue && !text && !recordedAudioDataUrl) {
+        postMsg.textContent = 'Matn, manzil yoki ovozli xabar kiriting.';
         return;
       }
 
@@ -557,24 +597,26 @@
         author: session.login,
         role: session.role,
         region,
+        type,
+        venue,
+        datetime,
         text,
         audio: recordedAudioDataUrl,
         time: nowText()
       });
       writeJson(STORAGE_KEYS.POSTS, posts);
 
-      const actionDesc = recordedAudioDataUrl
-        ? 'Ovozli xabar joyladi'
-        : 'Matnli xabar joyladi';
+      const actionDesc = `${type} turida xabar joyladi (${region})`;
       addLog(session.login, session.role, region, actionDesc);
 
       resetDraft();
-      postMsg.textContent = 'Xabar joylandi.';
+      postMsg.textContent = 'E’lon muvaffaqiyatli joylandi.';
       renderPosts();
       renderLogs();
     });
 
     filterRegion.addEventListener('change', renderPosts);
+    filterType.addEventListener('change', renderPosts);
 
     document.getElementById('clearLogsBtn').addEventListener('click', () => {
       const session = getSession();
@@ -588,3 +630,4 @@
   </script>
 </body>
 </html>
+
