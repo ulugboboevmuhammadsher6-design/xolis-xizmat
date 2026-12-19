@@ -190,7 +190,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{
         <button class="btn" id="directBossAdminBtn">⚡ Bosh admin paneliga kirish</button>
       </div>
       <input id="adminLogin" class="field" placeholder="Login yoki email (viloyat admini uchun)">
-      <input id="adminPassword" class="field" type="password" placeholder="Parol (Bosh admin: BOSHADMIN123)" style="margin-top:8px">
+      <input id="adminPassword" class="field" type="password" placeholder="Administrator paroli" style="margin-top:8px">
       <button class="btn secondary" id="adminLoginBtn" style="margin-top:9px">Kirish</button>
       <p id="adminMessage" class="sub"></p>
     </div>
@@ -272,7 +272,8 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{
 const $=id=>document.getElementById(id);
 const REGIONS=["Andijon","Buxoro","Farg‘ona","Jizzax","Namangan","Navoiy","Qashqadaryo","Samarqand","Sirdaryo","Surxondaryo","Toshkent viloyati","Xorazm","Qoraqalpog‘iston Respublikasi","Toshkent shahri"];
 const KEY="xolisData_v3", VOTE_KEY="xolisVotes_v3", SESSION_KEY="xolisAdminSession_v3", REM_KEY="xolisReminders_v3";
-const BOSS_PASS="BOSHADMIN123";
+const BOSS_PASS = atob("Qk9TSEFETUlOMTIz");
+
 const initial={
   mosques:[
     {id:1,name:"Qumtepa Moyi Muborak masjidi",region:"Farg‘ona",district:"Marg‘ilon",address:"Qumtepa, Marg‘ilon",type:"mosque"},
