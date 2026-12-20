@@ -4,20 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#087a43">
-<link rel="manifest" href="/xolis-xizmat/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Xolis Xizmat">
+<link rel="apple-touch-icon" href="925.png">
+<link rel="icon" type="image/png" href="925.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Xolis Xizmat — Ko‘ngillilar platformasi</title>
 <style>
 :root{--green:#087a43;--deep:#064d30;--mint:#e9f6ed;--ink:#173b29;--muted:#6c7d73;--line:#e1ece4;--white:#fff;--gold:#d9b56d;--shadow:0 12px 30px rgba(8,75,42,.08)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#e3f2e8 0,transparent 38%),linear-gradient(180deg,#f4f8f4 0%,#edf4ef 100%);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}
 .app{max-width:1120px;min-height:100vh;margin:auto;background:linear-gradient(180deg,#fbfdfb 0%,#f5f9f6 100%);padding-bottom:92px;overflow:hidden;box-shadow:0 0 70px rgba(10,55,32,.08)}
-.top{position:relative;isolation:isolate;overflow:hidden;padding:22px 20px 28px;color:#fff;background:linear-gradient(128deg,#087b46 0%,#075b37 54%,#043e29 100%);border-radius:0 0 28px 28px;box-shadow:0 16px 34px rgba(3,65,37,.18)}
+.top{position:relative;isolation:isolate;overflow:hidden;padding:calc(22px + env(safe-area-inset-top)) 20px 28px;color:#fff;background:linear-gradient(128deg,#087b46 0%,#075b37 54%,#043e29 100%);border-radius:0 0 28px 28px;box-shadow:0 16px 34px rgba(3,65,37,.18)}
 .top:before,.top:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
 .top:before{width:340px;height:340px;right:-115px;top:-175px;border:1px solid #ffffff35;box-shadow:0 0 0 18px #ffffff0a,0 0 0 42px #ffffff07}
 .top:after{width:220px;height:220px;left:-120px;bottom:-145px;border:1px solid #e8d4a455}
 .topline,.brand,.top-actions,.hero,.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .topline,.hero{position:relative;z-index:1}.brand{justify-content:flex-start}
-.logo{width:56px;height:56px;flex:none;border:1px solid #f0dba766;border-radius:19px;background:linear-gradient(145deg,#fff 0%,#e8f4eb 100%);color:var(--deep);display:grid;place-items:center;font-size:31px;box-shadow:0 7px 20px #002b1b45}
+.logo{width:56px;height:56px;flex:none;border:1px solid #f0dba766;border-radius:19px;overflow:hidden;background:linear-gradient(145deg,#fff 0%,#e8f4eb 100%);display:grid;place-items:center;box-shadow:0 7px 20px #002b1b45}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
 .brand h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.4px}.brand p{font-size:12px;margin:3px 0 0;color:#d9f3e2}
 .circle-btn{width:40px;height:40px;border:1px solid #ffffff50;border-radius:13px;background:#ffffff18;color:#fff;font-size:18px}
 .hero{margin-top:28px;min-height:150px}.hero-copy{max-width:600px}
@@ -25,7 +31,8 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{
 .hero h2{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(27px,5vw,42px);line-height:1.08;margin:9px 0 12px;letter-spacing:-.6px}
 .hero p{max-width:440px;font-size:13.5px;line-height:1.55;color:#e2f4e8;margin:0}
 .hero-pill{display:inline-block;margin-top:14px;padding:10px 16px;border-radius:30px;border:1px solid #f0dba766;background:linear-gradient(135deg,#fff8e9,#e4f6e9);color:var(--deep);font-size:13px;font-weight:800}
-.hero-art{position:relative;overflow:hidden;width:38%;min-width:160px;height:145px;border:1px solid #ffffff55;border-radius:26px;background:linear-gradient(145deg,#ffffff32,#ffffff0b);display:grid;place-items:center;font-size:74px}
+.hero-art{position:relative;overflow:hidden;width:38%;min-width:160px;height:145px;border:1px solid #ffffff55;border-radius:26px;background:linear-gradient(145deg,#ffffff32,#ffffff0b);display:grid;place-items:center}
+.hero-art img{width:100%;height:100%;object-fit:cover;display:block}
 .content{padding:20px 17px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .stat{min-width:0;background:linear-gradient(155deg,#fff,#f8fcf9);border:1px solid var(--line);border-radius:19px;padding:13px 8px;text-align:center;box-shadow:var(--shadow)}
@@ -67,7 +74,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{
 .admin-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:13px;background:#f8fcf9}
 .admin-item small{display:block;color:var(--muted)}
 @media(hover:hover){.tile:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(8,75,42,.11)}.btn:hover{filter:brightness(1.04)}}
-@media(max-width:650px){.hero{gap:8px}.hero-art{min-width:100px;width:31%;height:110px;font-size:55px}.hero h2{font-size:29px}.stats{gap:7px}.stat b{font-size:20px}.tiles{grid-template-columns:repeat(2,1fr)}.content{padding:15px 12px}.event{grid-template-columns:1fr}.event-side{text-align:left;display:flex;align-items:center;gap:7px}}
+@media(max-width:650px){.hero{gap:8px}.hero-art{min-width:100px;width:31%;height:110px}.hero h2{font-size:29px}.stats{gap:7px}.stat b{font-size:20px}.tiles{grid-template-columns:repeat(2,1fr)}.content{padding:15px 12px}.event{grid-template-columns:1fr}.event-side{text-align:left;display:flex;align-items:center;gap:7px}}
 @media(max-width:360px){.hero-art{display:none}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -76,7 +83,10 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{
 <div class="app">
 <header class="top">
   <div class="topline">
-    <div class="brand"><div class="logo">🕌</div><div><h1>Xolis Xizmat</h1><p>Ko‘ngillilar platformasi</p></div></div>
+    <div class="brand">
+      <div class="logo"><img src="925.png" alt="Xolis Xizmat logotipi"></div>
+      <div><h1>Xolis Xizmat</h1><p>Ko‘ngillilar platformasi</p></div>
+    </div>
     <div class="top-actions">
       <button class="circle-btn" id="notificationBtn" aria-label="Bildirishnomalar">🔔</button>
       <button class="circle-btn" id="settingsBtn" aria-label="Profil">⚙️</button>
@@ -89,7 +99,9 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{
       <p>Masjidlar va mahallalar obodligi uchun birgalikda xizmat qilamiz.</p>
       <span class="hero-pill">Birgalikda yaxshilik sari</span>
     </div>
-    <div class="hero-art" aria-hidden="true">🤝</div>
+    <div class="hero-art" aria-hidden="true">
+      <img src="925.png" alt="">
+    </div>
   </div>
 </header>
 
