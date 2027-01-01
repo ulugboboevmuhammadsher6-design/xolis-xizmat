@@ -25,7 +25,10 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{
 .logo{width:56px;height:56px;flex:none;border:1px solid #f0dba766;border-radius:19px;overflow:hidden;background:linear-gradient(145deg,#fff 0%,#e8f4eb 100%);display:grid;place-items:center;box-shadow:0 7px 20px #002b1b45}
 .logo img{width:100%;height:100%;object-fit:cover;display:block}
 .brand h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.4px}.brand p{font-size:12px;margin:3px 0 0;color:#d9f3e2}
-.circle-btn{width:40px;height:40px;border:1px solid #ffffff50;border-radius:13px;background:#ffffff18;color:#fff;font-size:18px}
+.circle-btn{position:relative;width:40px;height:40px;border:1px solid #ffffff50;border-radius:13px;background:#ffffff18;color:#fff;font-size:18px}
+.badge{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#e53935;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);line-height:1}
+.nav{position:relative;border:0;background:none;color:#7c8d82;font-size:10px;display:grid;gap:3px;justify-items:center;padding:3px}
+.nav .badge{top:0;right:18%;min-width:17px;height:17px;font-size:10px;border-width:1.5px}
 .hero{margin-top:28px;min-height:150px}.hero-copy{max-width:600px}
 .eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#bce9ca;font-weight:800}
 .hero h2{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(27px,5vw,42px);line-height:1.08;margin:9px 0 12px;letter-spacing:-.6px}
@@ -48,7 +51,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{
 .event h4{font-size:16px;margin:8px 0 6px}.event p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}.event-side{text-align:right}.event-side strong{font-size:21px;display:block}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
 .btn{border:0;border-radius:12px;padding:10px 13px;background:var(--green);color:#fff;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:5px}
-.btn.secondary{background:var(--mint);color:var(--deep);border:1px solid #d9ebde}.btn.outline{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn.danger{background:#fff0ef;color:#b43a30}.btn.gold{background:#fff5df;color:#795516}
+.btn.secondary{background:var(--mint);color:var(--deep);border:1px solid #d9ebde}.btn.outline{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn.danger{background:#fff0ef;color:#b43a30}.btn.gold{background:#fff5df;color:#795516;border:1px solid #e8cb8e}
 .directory-list{display:grid;gap:9px}
 .place{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#fff,#f8fcf9)}
 .place-icon{width:42px;height:42px;flex:none;border-radius:13px;border:1px solid #dceee1;background:linear-gradient(145deg,#effaf2,#dff1e4);display:grid;place-items:center;font-size:21px}
@@ -66,7 +69,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{
 .voice-box{display:flex;align-items:center;gap:12px}.voice-icon{font-size:30px}.voice-box audio{width:100%;min-width:0}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:80;background:#103824;color:#fff;padding:10px 16px;border-radius:14px;font-size:12px;font-weight:600;box-shadow:0 12px 28px rgba(0,0,0,.22);max-width:calc(100vw - 32px);text-align:center}
 .bottom{position:fixed;z-index:20;bottom:0;left:50%;transform:translateX(-50%);width:min(1120px,100%);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:#fffffff2;backdrop-filter:blur(12px);border-top:1px solid var(--line)}
-.nav{border:0;background:none;color:#7c8d82;font-size:10px;display:grid;gap:3px;justify-items:center;padding:3px}.nav span{font-size:20px}.nav.active{color:var(--green);font-weight:800}
+.nav span{font-size:20px}.nav.active{color:var(--green);font-weight:800}
 .modal-back{position:fixed;z-index:50;inset:0;background:#09271788;display:none;align-items:center;justify-content:center;padding:16px}.modal-back.show{display:flex}
 .modal{width:min(480px,100%);max-height:88vh;overflow:auto;padding:18px;border-radius:20px;background:#fff;border:1px solid var(--line)}
 .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modal-head h3{margin:0;font-size:18px}
@@ -74,7 +77,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{
 .admin-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:13px;background:#f8fcf9}
 .admin-item small{display:block;color:var(--muted)}
 @media(hover:hover){.tile:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(8,75,42,.11)}.btn:hover{filter:brightness(1.04)}}
-@media(max-width:650px){.hero{gap:8px}.hero-art{min-width:100px;width:31%;height:110px}.hero h2{font-size:29px}.stats{gap:7px}.stat b{font-size:20px}.tiles{grid-template-columns:repeat(2,1fr)}.content{padding:15px 12px}.event{grid-template-columns:1fr}.event-side{text-align:left;display:flex;align-items:center;gap:7px}}
+@media(max-width:650px){.hero{gap:8px}.hero-art{min-width:100px;width:31%;height:110px}.hero h2{font-size:29px}.stats{gap:7px}.stat b{font-size:20px}.tiles{grid-template-columns:repeat(2,1fr)}.content{padding:15px 12px}.event{grid-template-columns:1fr}.event-side{text-align:left;display:flex;align-items:center;gap:7px}.place{flex-direction:column;align-items:flex-start}}
 @media(max-width:360px){.hero-art{display:none}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -88,7 +91,10 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{
       <div><h1>Xolis Xizmat</h1><p>Ko‘ngillilar platformasi</p></div>
     </div>
     <div class="top-actions">
-      <button class="circle-btn" id="notificationBtn" aria-label="Bildirishnomalar">🔔</button>
+      <button class="circle-btn" id="notificationBtn" aria-label="Bildirishnomalar">
+        🔔
+        <span class="badge hidden" id="topBadge">0</span>
+      </button>
       <button class="circle-btn" id="settingsBtn" aria-label="Profil">⚙️</button>
     </div>
   </div>
@@ -265,7 +271,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{
 <nav class="bottom" aria-label="Asosiy menyu">
   <button class="nav active" data-page="home"><span>⌂</span>Bosh sahifa</button>
   <button class="nav" data-page="mosques"><span>🕌</span>Masjidlar</button>
-  <button class="nav" data-page="events"><span>🧹</span>Hasharlar</button>
+  <button class="nav" data-page="events"><span>🧹</span>Hasharlar<span class="badge hidden" id="navEventsBadge">0</span></button>
   <button class="nav" data-page="gallery"><span>▧</span>Galereya</button>
   <button class="nav" data-page="profile"><span>♙</span>Profil</button>
 </nav>
@@ -283,7 +289,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{
 "use strict";
 const $=id=>document.getElementById(id);
 const REGIONS=["Andijon","Buxoro","Farg‘ona","Jizzax","Namangan","Navoiy","Qashqadaryo","Samarqand","Sirdaryo","Surxondaryo","Toshkent viloyati","Xorazm","Qoraqalpog‘iston Respublikasi","Toshkent shahri"];
-const KEY="xolisData_v3", VOTE_KEY="xolisVotes_v3", SESSION_KEY="xolisAdminSession_v3", REM_KEY="xolisReminders_v3";
+const KEY="xolisData_v3", VOTE_KEY="xolisVotes_v3", SESSION_KEY="xolisAdminSession_v3", REM_KEY="xolisReminders_v3", SEEN_KEY="xolisSeenEvents_v3", REGION_PREF_KEY="xolisRegionPref_v3";
 const BOSS_PASS = atob("Qk9TSEFETUlOMTIz");
 
 const initial={
@@ -295,13 +301,14 @@ const initial={
     {id:3,name:"Qumtepa qabristoni",region:"Farg‘ona",district:"Marg‘ilon",address:"Qumtepa, Marg‘ilon",type:"cemetery"}
   ],
   events:[
-    {id:10,title:"Masjid atrofini obodonlashtirish hashari",place:"Qumtepa Moyi Muborak masjidi",date:"2026-12-20",time:"08:00",details:"Masjid hovlisi va atrofini tozalash. Qo‘lqop olib keling.",yes:0,no:0}
+    {id:10,title:"Masjid atrofini obodonlashtirish hashari",place:"Qumtepa Moyi Muborak masjidi",date:"2027-01-10",time:"08:00",details:"Masjid hovlisi va atrofini tozalash. Qo‘lqop olib keling.",yes:0,no:0}
   ],
   regionalAdmins:[],
   name:"",voiceData:"",voiceType:""
 };
 const clone=o=>JSON.parse(JSON.stringify(o));
 function safeRead(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):clone(fallback)}catch{return clone(fallback)}}
+function isSafeAudioData(src){return typeof src==="string"&&/^data:audio\/(webm|mp4|mpeg|ogg|wav|x-m4a);base64,/i.test(src)}
 function normalizeData(raw){
   const src=(raw&&typeof raw==="object")?raw:{};
   return {
@@ -314,32 +321,39 @@ function normalizeData(raw){
     voiceType:String(src.voiceType||"")
   };
 }
+
 let data=normalizeData(safeRead(KEY,initial));
 let myVotes=safeRead(VOTE_KEY,{});
 let reminders=safeRead(REM_KEY,[]);
+let seenEvents=safeRead(SEEN_KEY,[]);
+let regionPref=safeRead(REGION_PREF_KEY,{region:"",district:""});
 let galleryItems=[];
 let recorder=null,recordedBlob=null,recordChunks=[],toastTimer=null,previewUrl="";
 
-function localDateISO(){
-  const d=new Date();
-  const off=d.getTimezoneOffset()*60000;
-  return new Date(d.getTime()-off).toISOString().slice(0,10);
-}
-function toast(msg){
-  const el=$("toast");
-  el.textContent=msg;
-  el.classList.remove("hidden");
-  clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>el.classList.add("hidden"),2800);
-}
-function save(){
-  try{localStorage.setItem(KEY,JSON.stringify(data));return true}
-  catch{toast("Xotira to‘lgan. Katta fayllarni saqlab bo‘lmadi.");return false}
-}
-function saveReminders(){
-  try{localStorage.setItem(REM_KEY,JSON.stringify(reminders))}catch{}
-}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function localDateISO(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function toast(msg){const el=$("toast");el.textContent=msg;el.classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add("hidden"),2800)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch{toast("Xotira to‘lgan. Katta fayllarni saqlab bo‘lmadi.");return false}}
+function saveReminders(){try{localStorage.setItem(REM_KEY,JSON.stringify(reminders))}catch{}}
+function saveVotes(){try{localStorage.setItem(VOTE_KEY,JSON.stringify(myVotes))}catch{}}
+function mapsUrl(address){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(address||"O‘zbekiston")}
+
+function getUnreadEventCount(){return data.events.filter(e=>!seenEvents.includes(Number(e.id))).length}
+function updateBadges(){
+  const count=getUnreadEventCount();
+  const topB=$("topBadge"),navB=$("navEventsBadge");
+  if(count>0){
+    const txt=count>99?"99+":String(count);
+    topB.textContent=txt;topB.classList.remove("hidden");
+    navB.textContent=txt;navB.classList.remove("hidden");
+  }else{topB.classList.add("hidden");navB.classList.add("hidden")}
+  if("setAppBadge"in navigator){try{count>0?navigator.setAppBadge(count):navigator.clearAppBadge()}catch{}}
+}
+function markEventsSeen(){
+  seenEvents=data.events.map(e=>Number(e.id));
+  try{localStorage.setItem(SEEN_KEY,JSON.stringify(seenEvents))}catch{}
+  updateBadges();
+}
 
 function getSession(){
   try{
@@ -350,10 +364,7 @@ function getSession(){
     return s;
   }catch{return null}
 }
-function setSession(role,region="",name=""){
-  const exp=Date.now()+365*24*60*60*1000;
-  localStorage.setItem(SESSION_KEY,JSON.stringify({role,region,name,exp}));
-}
+function setSession(role,region="",name=""){localStorage.setItem(SESSION_KEY,JSON.stringify({role,region,name,exp:Date.now()+365*24*60*60*1000}))}
 function isBossAdmin(){return getSession()?.role==="boss"}
 function isAdmin(){const s=getSession();return s?.role==="boss"||s?.role==="regional"}
 function canManagePlace(place){
@@ -364,44 +375,37 @@ function canManagePlace(place){
   return false;
 }
 
-function mapsUrl(address){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(address||"O‘zbekiston")}
-function isSafeAudioData(src){return typeof src==="string"&&/^data:audio\/(webm|mp4|mpeg|ogg|wav|x-m4a);base64,/i.test(src)}
-
 function playBeep(){
   try{
     const Ctx=window.AudioContext||window.webkitAudioContext;
     if(!Ctx)return;
-    const ctx=new Ctx();
-    const osc=ctx.createOscillator();
-    const gain=ctx.createGain();
-    osc.type="sine";osc.frequency.value=880;
-    gain.gain.value=0.12;
+    const ctx=new Ctx(),osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.type="sine";osc.frequency.value=880;gain.gain.value=0.12;
     osc.connect(gain);gain.connect(ctx.destination);
     osc.start();osc.stop(ctx.currentTime+0.35);
   }catch{}
 }
-
 function triggerNotification(title,body){
-  playBeep();
-  toast(`${title}: ${body}`);
-  try{
-    if("Notification"in window&&Notification.permission==="granted"){
-      new Notification(title,{body});
-    }
-  }catch{}
+  playBeep();toast(`${title}: ${body}`);
+  try{if("Notification"in window&&Notification.permission==="granted")new Notification(title,{body})}catch{}
 }
-
 function checkDueReminders(){
-  const now=Date.now();
-  let changed=false;
+  const now=Date.now();let changed=false;
   for(const r of reminders){
-    if(!r.fired&&Number(r.triggerAt)<=now){
-      r.fired=true;
-      changed=true;
-      triggerNotification("Xolis Xizmat — Eslatma",r.title);
-    }
+    if(!r.fired&&Number(r.triggerAt)<=now){r.fired=true;changed=true;triggerNotification("Xolis Xizmat — Eslatma",r.title)}
   }
   if(changed){saveReminders();renderReminders()}
+}
+
+function fillRegionSelects(){
+  const opts='<option value="">Barcha viloyatlar</option>'+REGIONS.map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join("");
+  const regOpts='<option value="">Viloyatni tanlang</option>'+REGIONS.map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join("");
+  $("mosqueRegionFilter").innerHTML=opts;
+  $("cemeteryRegionFilter").innerHTML=opts;
+  $("regionSelect").innerHTML=regOpts;
+  $("newAdminRegion").innerHTML=regOpts;
+  $("regionSelect").value=regionPref.region||"";
+  $("districtInput").value=regionPref.district||"";
 }
 
 function showPage(page){
@@ -410,12 +414,14 @@ function showPage(page){
   document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
   target.classList.add("active");
   document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===page));
+  if(page==="events")markEventsSeen();
   window.scrollTo({top:0,behavior:"smooth"});render();
 }
-document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
-$("settingsBtn").onclick=()=>showPage("profile");
-$("notificationBtn").onclick=()=>{showPage("admin");toast("Faol eslatmalar bo‘limi.")};
+
+function openModal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modalBack").classList.add("show")}
+function closeModal(){$("modalBack").classList.remove("show")}
+$("closeModal").onclick=closeModal;
+$("modalBack").onclick=e=>{if(e.target===$("modalBack"))closeModal()};
 
 function getFilteredEvents(){
   const q=($("eventSearch")?.value||"").trim().toLowerCase();
@@ -429,344 +435,293 @@ function getFilteredEvents(){
   });
 }
 
-function renderEvents(){
-  const boss=isBossAdmin();
-  const list=getFilteredEvents();
-  const htmlOf=e=>{
-    const voted=myVotes[e.id]||"";
-    return `<article class="card" data-event-id="${Number(e.id)}">
-      <div class="event">
-        <div><span class="tag">HASHAR</span><h4>${esc(e.title)}</h4><p>📍 ${esc(e.place)}<br>📅 ${esc(e.date)} · ${esc(e.time)}<br>${esc(e.details||"")}</p></div>
-        <div class="event-side"><strong>🙋 ${Number(e.yes)||0}</strong><small>boraman</small></div>
-      </div>
-      <div class="actions">
-        <button class="btn ${voted==="yes"?"gold":""}" data-vote="yes">✓ Boraman</button>
-        <button class="btn outline ${voted==="no"?"gold":""}" data-vote="no">Bora olmayman</button>
-        <button class="btn secondary" data-remind="1">⏰ Eslatma</button>
-        <a class="btn outline" style="text-decoration:none" href="${mapsUrl(e.place)}" target="_blank" rel="noopener">Yo‘lni ko‘rish</a>
-      </div>
-      <p class="sub" style="margin:9px 0 0">Bora olmayman: ${Number(e.no)||0} · Jami javob: ${(Number(e.yes)||0)+(Number(e.no)||0)}</p>
-      ${boss?`<div class="actions"><button class="btn outline" data-edit="1">Tahrirlash</button><button class="btn danger" data-del="1">O‘chirish</button></div>`:""}
-    </article>`;
-  };
-  $("eventsList").innerHTML=list.map(htmlOf).join("")||'<div class="empty">Mos hashar topilmadi.</div>';
-  const upcoming=data.events.slice().sort((a,b)=>`${a.date||"9999-99-99"} ${a.time||""}`.localeCompare(`${b.date||"9999-99-99"} ${b.time||""}`));
-  $("homeEvent").innerHTML=upcoming.length?htmlOf(upcoming[0]):'<div class="empty">Hozircha hashar yo‘q.</div>';
+function eventCardHTML(e,compact=false){
+  const boss=isBossAdmin(),voted=myVotes[e.id]||"";
+  return `<article class="card" data-event-id="${Number(e.id)}">
+    <div class="event">
+      <div><span class="tag">HASHAR</span><h4>${esc(e.title)}</h4><p>📍 ${esc(e.place)}<br>📅 ${esc(e.date)} · ${esc(e.time)}${compact?"":`<br>${esc(e.details||"")}`}</p></div>
+      <div class="event-side"><strong>🙋 ${Number(e.yes)||0}</strong><small>boraman</small></div>
+    </div>
+    <div class="actions">
+      <button class="btn ${voted==="yes"?"gold":""}" data-vote="yes">✓ Boraman</button>
+      <button class="btn outline ${voted==="no"?"gold":""}" data-vote="no">Bora olmayman</button>
+      <button class="btn secondary" data-remind="1">⏰ Eslatma</button>
+      <a class="btn outline" style="text-decoration:none" href="${mapsUrl(e.place)}" target="_blank" rel="noopener">Yo‘lni ko‘rish</a>
+    </div>
+    <p class="sub" style="margin:9px 0 0">Bora olmayman: ${Number(e.no)||0} · Jami javob: ${(Number(e.yes)||0)+(Number(e.no)||0)}</p>
+    ${(!compact&&boss)?`<div class="actions"><button class="btn outline" data-edit="1">Tahrirlash</button><button class="btn danger" data-del="1">O‘chirish</button></div>`:""}
+  </article>`;
 }
 
-function renderPlaces(list,elId,searchId,regionId){
-  const q=($(searchId)?.value||"").trim().toLowerCase();
-  const reg=$(regionId)?.value||"";
-  const filtered=list.filter(p=>{
+function renderEvents(){
+  const list=getFilteredEvents();
+  $("eventsList").innerHTML=list.map(e=>eventCardHTML(e,false)).join("")||'<div class="empty">Mos hashar topilmadi.</div>';
+  const today=localDateISO();
+  const upcoming=[...data.events].sort((a,b)=>(a.date||"9999").localeCompare(b.date||"9999")).find(e=>!e.date||e.date>=today)||data.events[0];
+  $("homeEvent").innerHTML=upcoming?eventCardHTML(upcoming,true):'<div class="empty">Hozircha hashar rejalashtirilmagan.</div>';
+}
+
+function renderPlaces(kind){
+  const isMosque=kind==="mosques";
+  const arr=isMosque?data.mosques:data.cemeteries;
+  const q=($(isMosque?"mosqueSearch":"cemeterySearch").value||"").trim().toLowerCase();
+  const reg=$(isMosque?"mosqueRegionFilter":"cemeteryRegionFilter").value||"";
+  const filtered=arr.filter(p=>{
     if(reg&&p.region!==reg)return false;
     if(!q)return true;
     return [p.name,p.region,p.district,p.address].some(v=>String(v||"").toLowerCase().includes(q));
   });
-  $(elId).innerHTML=filtered.map(p=>`
-    <div class="place" data-place-type="${esc(p.type)}" data-place-id="${Number(p.id)}">
-      <div class="place-icon">${p.type==="cemetery"?"🌳":"🕌"}</div>
+  const listEl=$(isMosque?"mosqueList":"cemeteryList");
+  listEl.innerHTML=filtered.map(p=>{
+    const canEdit=canManagePlace(p);
+    return `<div class="place" data-kind="${kind}" data-id="${Number(p.id)}">
+      <div class="place-icon">${isMosque?"🕌":"🌳"}</div>
       <div class="place-info"><b>${esc(p.name)}</b><small>${esc([p.region,p.district,p.address].filter(Boolean).join(" · "))}</small></div>
       <div class="place-actions">
-        <a class="btn secondary" style="text-decoration:none" href="${mapsUrl(p.address||p.name)}" target="_blank" rel="noopener">Xarita</a>
-        ${canManagePlace(p)?`<button class="btn danger" data-del-place="1">✕</button>`:""}
+        <a class="btn outline" style="text-decoration:none" href="${mapsUrl(p.address||p.name)}" target="_blank" rel="noopener">Xarita</a>
+        ${canEdit?`<button class="btn secondary" data-place-edit="1">Tahrir</button><button class="btn danger" data-place-del="1">O‘chir</button>`:""}
       </div>
-    </div>`).join("")||'<div class="empty">Ma’lumot topilmadi.</div>';
+    </div>`;
+  }).join("")||'<div class="empty">Joylar topilmadi.</div>';
 }
 
-function renderRegionalAdmins(){
-  const card=$("regionAdminCard");
-  if(!isBossAdmin()){card.classList.add("hidden");return}
-  card.classList.remove("hidden");
-  $("regionAdminList").innerHTML=data.regionalAdmins.length
-    ?data.regionalAdmins.map(a=>`<div class="admin-item"><div><b>${esc(a.name)} — ${esc(a.region)}</b><small>Login: ${esc(a.login)}</small></div><button class="btn danger" data-del-admin="${Number(a.id)}">O‘chirish</button></div>`).join("")
-    :'<div class="empty">Hozircha viloyat adminlari qo‘shilmagan.</div>';
+function renderGallery(){
+  $("galleryGrid").innerHTML=galleryItems.map((item,i)=>`<div class="photo"><img src="${esc(item.url)}" alt="Galereya rasmi ${i+1}"><button type="button" data-photo-del="${i}" aria-label="O‘chirish">✕</button></div>`).join("")||'<div class="empty" style="grid-column:1/-1">Hozircha rasm yuklanmagan.</div>';
+}
+
+function renderVoice(){
+  const audio=$("publicVoiceAudio"),txt=$("publicVoiceText");
+  if(data.voiceData&&isSafeAudioData(data.voiceData)){
+    audio.src=data.voiceData;audio.classList.remove("hidden");txt.textContent="Administratorning so‘nggi ovozli e’loni:";
+  }else{audio.removeAttribute("src");audio.classList.add("hidden");txt.textContent="Hozircha ovozli xabar yo‘q."}
+}
+
+function renderProfileAndAdmin(){
+  const s=getSession();
+  $("profileName").textContent=data.name||"Ko‘ngilli";
+  $("nameInput").value=data.name||"";
+  $("myAttendance").textContent=Object.values(myVotes).filter(v=>v==="yes").length;
+  $("homeRegionBadge").textContent=regionPref.region?`${regionPref.region}${regionPref.district?" · "+regionPref.district:""}`:"Xolis xizmat";
+  $("adminRoleStatus").textContent=s?(s.role==="boss"?"Holat: Bosh admin":`Holat: Viloyat admini (${s.region})`):"Holat: Mehmon";
+  $("adminPanelBadge").textContent=s?.role==="boss"?"Bosh admin":`Viloyat admini — ${s?.region||""}`;
+  $("regionAdminCard").classList.toggle("hidden",!isBossAdmin());
+  $("regionAdminList").innerHTML=data.regionalAdmins.map(a=>`<div class="admin-item"><div><b>${esc(a.name)}</b><small>${esc(a.region)} · ${esc(a.login)}</small></div><button class="btn danger" data-del-admin="${Number(a.id)}">O‘chirish</button></div>`).join("")||'<div class="empty">Viloyat adminlari yo‘q.</div>';
+  renderReminders();
 }
 
 function renderReminders(){
-  const active=reminders.filter(r=>!r.fired).sort((a,b)=>a.triggerAt-b.triggerAt);
-  $("remindersList").innerHTML=active.length
-    ?active.map(r=>`<div class="admin-item"><div><b>${esc(r.title)}</b><small>${esc(new Date(r.triggerAt).toLocaleString("uz-UZ"))}</small></div><button class="btn outline" data-del-rem="${esc(r.id)}">Bekor</button></div>`).join("")
-    :'<div class="empty">Faol eslatmalar yo‘q.</div>';
+  $("remindersList").innerHTML=reminders.map(r=>`<div class="admin-item"><div><b>${esc(r.title)}</b><small>${new Date(Number(r.triggerAt)).toLocaleString("uz-UZ")} · ${r.fired?"Yuborildi":"Kutilmoqda"}</small></div><button class="btn outline" data-del-rem="${esc(r.id)}">O‘chirish</button></div>`).join("")||'<div class="empty">Faol eslatmalar yo‘q.</div>';
 }
 
 function render(){
-  renderPlaces(data.mosques,"mosqueList","mosqueSearch","mosqueRegionFilter");
-  renderPlaces(data.cemeteries,"cemeteryList","cemeterySearch","cemeteryRegionFilter");
-  renderEvents();
-  renderRegionalAdmins();
-  renderReminders();
   $("mosqueCount").textContent=data.mosques.length;
   $("cemeteryCount").textContent=data.cemeteries.length;
   $("eventCount").textContent=data.events.length;
-  $("volunteerCount").textContent=data.events.reduce((n,e)=>n+(Number(e.yes)||0),0);
-  $("profileName").textContent=data.name||"Ko‘ngilli";
-  if(document.activeElement!==$("nameInput"))$("nameInput").value=data.name||"";
-  $("myAttendance").textContent=Object.values(myVotes).filter(v=>v==="yes").length;
-  const reg=localStorage.getItem("xolisRegion")||"";
-  const dist=localStorage.getItem("xolisDistrict")||"";
-  $("homeRegionBadge").textContent=[reg,dist].filter(Boolean).join(" · ")||"Xolis xizmat";
-  const hasVoice=isSafeAudioData(data.voiceData);
-  $("publicVoiceText").textContent=hasVoice?"Administrator ovozli e’loni":"Hozircha ovozli xabar yo‘q.";
-  if(hasVoice){$("publicVoiceAudio").src=data.voiceData;$("publicVoiceAudio").classList.remove("hidden")}
-  else{$("publicVoiceAudio").removeAttribute("src");$("publicVoiceAudio").classList.add("hidden")}
-  renderGallery();
+  $("volunteerCount").textContent=Math.max(Object.values(myVotes).filter(v=>v==="yes").length,data.events.reduce((s,e)=>s+(Number(e.yes)||0),0));
+  updateBadges();renderEvents();renderPlaces("mosques");renderPlaces("cemeteries");renderGallery();renderVoice();renderProfileAndAdmin();
 }
 
-document.addEventListener("click",async ev=>{
-  const delAdminBtn=ev.target.closest("[data-del-admin]");
-  if(delAdminBtn&&isBossAdmin()){
-    const id=Number(delAdminBtn.dataset.delAdmin);
-    data.regionalAdmins=data.regionalAdmins.filter(a=>Number(a.id)!==id);
-    save();renderRegionalAdmins();toast("Viloyat admini o‘chirildi.");return;
+function handleEventAction(e){
+  const card=e.target.closest("[data-event-id]");if(!card)return;
+  const id=Number(card.dataset.eventId),ev=data.events.find(x=>Number(x.id)===id);if(!ev)return;
+  if(e.target.dataset.vote){
+    const vote=e.target.dataset.vote,prev=myVotes[id];
+    if(prev===vote){ev[vote]=Math.max(0,(Number(ev[vote])||0)-1);delete myVotes[id]}
+    else{if(prev)ev[prev]=Math.max(0,(Number(ev[prev])||0)-1);ev[vote]=(Number(ev[vote])||0)+1;myVotes[id]=vote}
+    save();saveVotes();render();toast("Javobingiz saqlandi.");
+  }else if(e.target.dataset.remind){
+    const triggerAt=Date.now()+60*1000;
+    reminders.unshift({id:String(Date.now()),title:ev.title,triggerAt,fired:false});
+    saveReminders();renderReminders();toast("1 daqiqalik eslatma qo‘shildi.");
+  }else if(e.target.dataset.del){
+    if(!isBossAdmin())return;
+    data.events=data.events.filter(x=>Number(x.id)!==id);save();render();toast("Hashar o‘chirildi.");
+  }else if(e.target.dataset.edit){
+    if(!isBossAdmin())return;
+    openEventModal(ev);
   }
-  const delRemBtn=ev.target.closest("[data-del-rem]");
-  if(delRemBtn){
-    const id=delRemBtn.dataset.delRem;
-    reminders=reminders.filter(r=>r.id!==id);
-    saveReminders();renderReminders();toast("Eslatma bekor qilindi.");return;
-  }
-  const card=ev.target.closest("[data-event-id]");
-  if(card){
-    const id=Number(card.dataset.eventId);
-    const e=data.events.find(x=>Number(x.id)===id);
-    if(!e)return;
-    const voteBtn=ev.target.closest("[data-vote]");
-    if(voteBtn){
-      const v=voteBtn.dataset.vote;
-      if(myVotes[id]===v){toast("Bu javob allaqachon belgilangan.");return}
-      if(myVotes[id]==="yes")e.yes=Math.max(0,e.yes-1);
-      if(myVotes[id]==="no")e.no=Math.max(0,e.no-1);
-      e[v]=(Number(e[v])||0)+1;myVotes[id]=v;
-      try{localStorage.setItem(VOTE_KEY,JSON.stringify(myVotes))}catch{}
-      save();render();return;
-    }
-    if(ev.target.closest("[data-remind]")){
-      const raw=prompt("Hashardan necha daqiqa oldin eslatay? (0–10080)","60");
-      if(raw===null)return;
-      const mins=Number(raw);
-      if(!Number.isFinite(mins)||mins<0||mins>10080){toast("Noto‘g‘ri daqiqa kiritildi.");return}
-      const eventTime=new Date(`${e.date}T${e.time||"08:00"}:00`).getTime();
-      const when=eventTime-mins*60000;
-      if(!Number.isFinite(when)||when<=Date.now()){toast("Eslatma vaqti o‘tib ketgan.");return}
-      try{if("Notification"in window&&Notification.permission==="default")await Notification.requestPermission()}catch{}
-      reminders.push({id:`rem_${Date.now()}_${id}`,eventId:id,title:e.title,triggerAt:when,fired:false});
-      saveReminders();renderReminders();
-      toast("Faol eslatma saqlandi.");
-      return;
-    }
-    if(ev.target.closest("[data-edit]")){
-      if(!isBossAdmin())return;
-      modal("Hasharni tahrirlash",`<form id="eventForm" class="form-grid"><input class="field full" name="title" value="${esc(e.title)}" required><input class="field full" name="place" value="${esc(e.place)}" required><input class="field" name="date" type="date" value="${esc(e.date)}" required><input class="field" name="time" type="time" value="${esc(e.time)}"><textarea class="field full" name="details">${esc(e.details||"")}</textarea><button class="btn full" type="submit">Saqlash</button></form>`);
-      $("eventForm").onsubmit=sub=>{sub.preventDefault();const f=new FormData(sub.target);Object.assign(e,{title:String(f.get("title")||"").trim(),place:String(f.get("place")||"").trim(),date:String(f.get("date")||""),time:String(f.get("time")||"08:00"),details:String(f.get("details")||"").trim()});save();closeModal();render()};
-      return;
-    }
-    if(ev.target.closest("[data-del]")){
-      if(!isBossAdmin()||!confirm("Hasharni o‘chirasizmi?"))return;
-      data.events=data.events.filter(x=>Number(x.id)!==id);save();render();
-    }
-  }
-  const place=ev.target.closest("[data-place-id]");
-  if(place&&ev.target.closest("[data-del-place]")){
-    const k=place.dataset.placeType==="cemetery"?"cemeteries":"mosques";
-    const id=Number(place.dataset.placeId);
-    const target=data[k].find(p=>Number(p.id)===id);
-    if(!target||!canManagePlace(target)||!confirm("Yozuvni o‘chirasizmi?"))return;
-    data[k]=data[k].filter(p=>Number(p.id)!==id);save();render();
-  }
-});
-
-function modal(title,body){$("modalTitle").textContent=title;$("modalBody").innerHTML=body;$("modalBack").classList.add("show")}
-function closeModal(){$("modalBack").classList.remove("show")}
-$("closeModal").onclick=closeModal;$("modalBack").onclick=e=>{if(e.target===$("modalBack"))closeModal()};
-
-function addPlace(type){
-  const s=getSession();
-  if(!s){showPage("profile");$("adminMessage").textContent="Joy qo‘shish uchun administrator sifatida kiring.";return}
-  const regionOptions=s.role==="regional"&&s.region
-    ?`<option value="${esc(s.region)}" selected>${esc(s.region)}</option>`
-    :'<option value="">Viloyatni tanlang</option>'+REGIONS.map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join("");
-  modal(type==="cemetery"?"Qabriston qo‘shish":"Masjid qo‘shish",`<form id="placeForm" class="form-grid"><input class="field full" name="name" placeholder="Nomi" required><select class="field full" name="region" required>${regionOptions}</select><input class="field full" name="district" placeholder="Tuman yoki shahar" required><input class="field full" name="address" placeholder="To‘liq manzil"><button class="btn full" type="submit">Saqlash</button></form>`);
-  $("placeForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const k=type==="cemetery"?"cemeteries":"mosques";data[k].push({id:Date.now(),name:String(f.get("name")||"").trim(),region:String(f.get("region")||""),district:String(f.get("district")||"").trim(),address:String(f.get("address")||"").trim(),type});if(save()){closeModal();render()}};
 }
-$("addMosqueBtn").onclick=()=>addPlace("mosque");
-$("addCemeteryBtn").onclick=()=>addPlace("cemetery");
+$("eventsList").addEventListener("click",handleEventAction);
+$("homeEvent").addEventListener("click",handleEventAction);
 
-$("addEventBtn").onclick=()=>{
-  if(!isBossAdmin()){showPage("profile");$("adminMessage").textContent="Hashar e’lon qilish uchun Bosh admin bo‘lib kiring.";return}
-  modal("Hashar yaratish",`<form id="eventForm" class="form-grid"><input class="field full" name="title" placeholder="Hashar nomi" required><input class="field full" name="place" placeholder="Manzil / masjid nomi" required><input class="field" name="date" type="date" min="${localDateISO()}" required><input class="field" name="time" type="time" value="08:00" required><textarea class="field full" name="details" placeholder="Tadbir haqida"></textarea><button class="btn full" type="submit">E’lon qilish</button></form>`);
-  $("eventForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);data.events.unshift({id:Date.now(),title:String(f.get("title")||"").trim(),place:String(f.get("place")||"").trim(),date:String(f.get("date")||""),time:String(f.get("time")||"08:00"),details:String(f.get("details")||"").trim(),yes:0,no:0});if(save()){closeModal();render();showPage("events")}};
+function openEventModal(existing=null){
+  openModal(existing?"Hasharni tahrirlash":"Yangi hashar yaratish",`
+    <form id="eventForm" class="form-grid">
+      <div class="full"><label>Nomi</label><input class="field" name="title" required value="${esc(existing?.title||"")}"></div>
+      <div class="full"><label>Joy</label><input class="field" name="place" required value="${esc(existing?.place||"")}"></div>
+      <div><label>Sana</label><input class="field" type="date" name="date" required value="${esc(existing?.date||localDateISO())}"></div>
+      <div><label>Vaqt</label><input class="field" type="time" name="time" required value="${esc(existing?.time||"08:00")}"></div>
+      <div class="full"><label>Izoh</label><textarea class="field" name="details">${esc(existing?.details||"")}</textarea></div>
+      <button class="btn full" type="submit">Saqlash</button>
+    </form>`);
+  $("eventForm").onsubmit=ev=>{
+    ev.preventDefault();
+    const fd=new FormData(ev.target);
+    const payload={title:String(fd.get("title")).trim(),place:String(fd.get("place")).trim(),date:String(fd.get("date")).trim(),time:String(fd.get("time")).trim(),details:String(fd.get("details")).trim()};
+    if(existing)Object.assign(existing,payload);
+    else data.events.unshift({id:Date.now(),...payload,yes:0,no:0});
+    save();closeModal();render();toast("Hashar saqlandi.");
+  };
+}
+
+function openPlaceModal(kind,existing=null){
+  const isMosque=kind==="mosques";
+  openModal(existing?"Joyni tahrirlash":(isMosque?"Masjid qo‘shish":"Qabriston qo‘shish"),`
+    <form id="placeForm" class="form-grid">
+      <div class="full"><label>Nomi</label><input class="field" name="name" required value="${esc(existing?.name||"")}"></div>
+      <div><label>Viloyat</label><select class="field" name="region" required>${REGIONS.map(r=>`<option value="${esc(r)}" ${existing?.region===r?"selected":""}>${esc(r)}</option>`).join("")}</select></div>
+      <div><label>Tuman / shahar</label><input class="field" name="district" value="${esc(existing?.district||"")}"></div>
+      <div class="full"><label>Manzil</label><input class="field" name="address" value="${esc(existing?.address||"")}"></div>
+      <button class="btn full" type="submit">Saqlash</button>
+    </form>`);
+  $("placeForm").onsubmit=ev=>{
+    ev.preventDefault();
+    const fd=new FormData(ev.target);
+    const payload={name:String(fd.get("name")).trim(),region:String(fd.get("region")).trim(),district:String(fd.get("district")).trim(),address:String(fd.get("address")).trim(),type:isMosque?"mosque":"cemetery"};
+    const arr=isMosque?data.mosques:data.cemeteries;
+    if(existing)Object.assign(existing,payload);
+    else arr.unshift({id:Date.now(),...payload});
+    save();closeModal();render();toast("Joy saqlandi.");
+  };
+}
+
+function handlePlaceAction(e){
+  const row=e.target.closest("[data-place-edit],[data-place-del]")?.closest(".place");if(!row)return;
+  const kind=row.dataset.kind,id=Number(row.dataset.id),arr=kind==="mosques"?data.mosques:data.cemeteries;
+  const place=arr.find(x=>Number(x.id)===id);if(!place||!canManagePlace(place))return;
+  if(e.target.dataset.placeEdit)openPlaceModal(kind,place);
+  else if(e.target.dataset.placeDel){
+    if(kind==="mosques")data.mosques=data.mosques.filter(x=>Number(x.id)!==id);
+    else data.cemeteries=data.cemeteries.filter(x=>Number(x.id)!==id);
+    save();render();toast("Joy o‘chirildi.");
+  }
+}
+$("mosqueList").addEventListener("click",handlePlaceAction);
+$("cemeteryList").addEventListener("click",handlePlaceAction);
+
+$("addMosqueBtn").onclick=()=>openPlaceModal("mosques");
+$("addCemeteryBtn").onclick=()=>openPlaceModal("cemeteries");
+$("addEventBtn").onclick=()=>openEventModal();
+$("mosqueSearch").oninput=$("mosqueRegionFilter").onchange=()=>renderPlaces("mosques");
+$("cemeterySearch").oninput=$("cemeteryRegionFilter").onchange=()=>renderPlaces("cemeteries");
+$("eventSearch").oninput=$("eventFilter").onchange=renderEvents;
+
+$("photoInput").onchange=e=>{
+  for(const f of e.target.files||[]){
+    if(!f.type.startsWith("image/"))continue;
+    galleryItems.unshift({url:URL.createObjectURL(f)});
+  }
+  renderGallery();e.target.value="";toast("Rasmlar galereyaga qo‘shildi.");
+};
+$("galleryGrid").onclick=e=>{
+  const btn=e.target.closest("[data-photo-del]");if(!btn)return;
+  const idx=Number(btn.dataset.photoDel),item=galleryItems[idx];
+  if(item?.url)URL.revokeObjectURL(item.url);
+  galleryItems.splice(idx,1);renderGallery();
 };
 
-function updateAdminUI(){
-  const s=getSession();
-  const b=$("adminLoginBtn");
-  const status=$("adminRoleStatus");
-  const badge=$("adminPanelBadge");
-  if(!s){
-    if(b)b.textContent="Kirish";
-    if(status)status.textContent="Holat: Mehmon";
-  }else if(s.role==="boss"){
-    if(b)b.textContent="Bosh admin panelini ochish";
-    if(status)status.textContent="Holat: Bosh admin (sessiya faol)";
-    if(badge)badge.textContent="Bosh admin — barcha viloyatlar";
-  }else{
-    if(b)b.textContent="Viloyat admin panelini ochish";
-    if(status)status.textContent=`Holat: Viloyat admini (${s.region})`;
-    if(badge)badge.textContent=`Viloyat admini — ${s.region}`;
-  }
-}
-
-$("directBossAdminBtn").onclick=()=>{
-  setSession("boss","","Bosh admin");
-  updateAdminUI();
-  showPage("admin");
-  toast("Bosh admin paneli ochildi (kod so‘ralmaydi).");
+$("saveRegion").onclick=()=>{
+  regionPref={region:$("regionSelect").value,district:$("districtInput").value.trim()};
+  try{localStorage.setItem(REGION_PREF_KEY,JSON.stringify(regionPref))}catch{}
+  $("regionMessage").textContent="Hudud saqlandi.";renderProfileAndAdmin();toast("Hudud saqlandi.");
+};
+$("saveName").onclick=()=>{
+  data.name=$("nameInput").value.trim();save();renderProfileAndAdmin();toast("Ism saqlandi.");
 };
 
+$("directBossAdminBtn").onclick=()=>{setSession("boss","","Bosh admin");showPage("admin");toast("Bosh admin paneli ochildi.")};
 $("adminLoginBtn").onclick=()=>{
-  const s=getSession();
-  if(s){showPage("admin");return}
-  const login=($("adminLogin").value||"").trim().toLowerCase();
-  const pass=$("adminPassword").value;
-  if(pass===BOSS_PASS&&(!login||login==="boshadmin"||login==="admin")){
-    setSession("boss","","Bosh admin");
-    $("adminLogin").value="";$("adminPassword").value="";$("adminMessage").textContent="Bosh admin sifatida kirdingiz.";
-    updateAdminUI();showPage("admin");return;
+  const login=$("adminLogin").value.trim().toLowerCase(),pass=$("adminPassword").value;
+  if(pass===BOSS_PASS&&(!login||login==="boss"||login==="admin")){
+    setSession("boss","","Bosh admin");$("adminMessage").textContent="";showPage("admin");return;
   }
-  const regAdmin=data.regionalAdmins.find(a=>a.login===login&&a.password===pass);
-  if(regAdmin){
-    setSession("regional",regAdmin.region,regAdmin.name);
-    $("adminLogin").value="";$("adminPassword").value="";$("adminMessage").textContent=`${regAdmin.region} viloyati admini sifatida kirdingiz.`;
-    updateAdminUI();showPage("admin");return;
-  }
+  const found=data.regionalAdmins.find(a=>a.login===login&&a.password===pass);
+  if(found){setSession("regional",found.region,found.name);$("adminMessage").textContent="";showPage("admin");return}
   $("adminMessage").textContent="Login yoki parol noto‘g‘ri.";
 };
-
-$("adminLogoutBtn").onclick=()=>{localStorage.removeItem(SESSION_KEY);updateAdminUI();showPage("home");toast("Hisobdan chiqildi.")};
+$("adminLogoutBtn").onclick=()=>{localStorage.removeItem(SESSION_KEY);showPage("profile");toast("Admin panelidan chiqildi.")};
 
 $("regionAdminForm").onsubmit=e=>{
-  e.preventDefault();
-  if(!isBossAdmin())return;
-  const f=new FormData(e.target);
-  const name=String(f.get("name")||"").trim();
-  const region=String(f.get("region")||"").trim();
-  const login=String(f.get("login")||"").trim().toLowerCase();
-  const password=String(f.get("password")||"");
-  if(!name||!region||!login||password.length<4){toast("Barcha maydonlarni to‘ldiring.");return}
-  data.regionalAdmins.push({id:Date.now(),name,region,login,password});
-  if(save()){e.target.reset();renderRegionalAdmins();toast(`${region} viloyatiga admin qo‘shildi.`)}
+  e.preventDefault();if(!isBossAdmin())return;
+  const fd=new FormData(e.target),pass=String(fd.get("password")||"");
+  if(pass.length<4)return toast("Parol kamida 4 belgi bo‘lsin.");
+  data.regionalAdmins.unshift({id:Date.now(),name:String(fd.get("name")).trim(),region:String(fd.get("region")).trim(),login:String(fd.get("login")).trim().toLowerCase(),password:pass});
+  save();e.target.reset();renderProfileAndAdmin();toast("Viloyat admini qo‘shildi.");
 };
-
-$("saveName").onclick=()=>{data.name=$("nameInput").value.trim();if(save()){render();toast("Ism saqlandi.")}};
-
-const regionOpts='<option value="">Viloyatni tanlang</option>'+REGIONS.map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join("");
-const filterRegionOpts='<option value="">Barcha viloyatlar</option>'+REGIONS.map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join("");
-$("regionSelect").innerHTML=regionOpts;
-$("newAdminRegion").innerHTML=regionOpts;
-$("mosqueRegionFilter").innerHTML=filterRegionOpts;
-$("cemeteryRegionFilter").innerHTML=filterRegionOpts;
-$("regionSelect").value=localStorage.getItem("xolisRegion")||"";
-$("districtInput").value=localStorage.getItem("xolisDistrict")||"";
-$("saveRegion").onclick=()=>{
-  if(!$("regionSelect").value||!$("districtInput").value.trim()){$("regionMessage").textContent="Viloyat va tumanni kiriting.";return}
-  localStorage.setItem("xolisRegion",$("regionSelect").value);
-  localStorage.setItem("xolisDistrict",$("districtInput").value.trim());
-  $("regionMessage").textContent="Hududingiz saqlandi.";
-  render();
+$("regionAdminList").onclick=e=>{
+  const btn=e.target.closest("[data-del-admin]");if(!btn||!isBossAdmin())return;
+  const id=Number(btn.dataset.delAdmin);
+  data.regionalAdmins=data.regionalAdmins.filter(a=>Number(a.id)!==id);save();renderProfileAndAdmin();
 };
-
-["mosqueSearch","mosqueRegionFilter","cemeterySearch","cemeteryRegionFilter","eventSearch","eventFilter"].forEach(id=>{
-  $(id)?.addEventListener("input",render);
-  $(id)?.addEventListener("change",render);
-});
 
 $("exportBtn").onclick=()=>{
   const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-  const url=URL.createObjectURL(blob);const a=document.createElement("a");
-  a.href=url;a.download="xolis-xizmat-malumotlari.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=`xolis-xizmat-${localDateISO()}.json`;a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);toast("JSON fayl yuklab olindi.");
 };
 $("importInput").onchange=async e=>{
-  const file=e.target.files?.[0];
-  if(!file)return;
+  const f=e.target.files?.[0];if(!f)return;
   try{
-    const parsed=JSON.parse(await file.text());
-    data=normalizeData(parsed);
-    if(save()){render();toast("JSON ma’lumotlari yuklandi.")}
+    const parsed=JSON.parse(await f.text());
+    data=normalizeData(parsed);save();render();toast("JSON ma’lumotlar yuklandi.");
   }catch{toast("Noto‘g‘ri JSON fayl.")}
   e.target.value="";
 };
-$("resetBtn").onclick=()=>{if(confirm("Sinov ma’lumotlarini tiklaysizmi?")){data=clone(initial);myVotes={};reminders=[];localStorage.removeItem(VOTE_KEY);saveReminders();save();render();toast("Sinov ma’lumotlari tiklandi.")}};
-
-function renderGallery(){
-  const grid=$("galleryGrid");
-  grid.innerHTML=galleryItems.length?galleryItems.map((item,i)=>`<div class="photo"><img src="${esc(item.url)}" alt="Ezgu ishlar surati"><button type="button" data-remove-photo="${i}">✕</button></div>`).join(""):`<div class="empty" style="grid-column:1/-1">Hozircha surat yo‘q.</div>`;
-}
-$("galleryGrid").addEventListener("click",e=>{
-  const btn=e.target.closest("[data-remove-photo]");
-  if(!btn)return;
-  const i=Number(btn.dataset.removePhoto);
-  if(!Number.isInteger(i)||i<0||i>=galleryItems.length)return;
-  if(!confirm("Suratni olib tashlaysizmi?"))return;
-  const item=galleryItems.splice(i,1)[0];
-  if(item?.url)URL.revokeObjectURL(item.url);
-  renderGallery();
-});
-$("photoInput").onchange=e=>{
-  const files=[...e.target.files||[]];let accepted=0;
-  for(const file of files){
-    if(!file.type.startsWith("image/"))continue;
-    if(file.size>8*1024*1024){toast(`${file.name} 8 MB dan katta.`);continue}
-    galleryItems.unshift({url:URL.createObjectURL(file),name:file.name});accepted++;
-  }
-  renderGallery();e.target.value="";if(accepted)toast("Suratlar sessiya davomida ko‘rinadi.");
-};
+$("resetBtn").onclick=()=>{data=clone(initial);save();render();toast("Sinov ma’lumotlari tiklandi.")};
 
 $("startVoiceBtn").onclick=async()=>{
-  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){$("voiceStatus").textContent="Qo‘llab-quvvatlanmaydi.";return}
+  if(!navigator.mediaDevices?.getUserMedia)return toast("Brauzer mikrofoni qo‘llab-quvvatlanmaydi.");
   try{
     const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-    recordChunks=[];recorder=new MediaRecorder(stream);
-    recorder.ondataavailable=e=>{if(e.data.size)recordChunks.push(e.data)};
+    recordChunks=[];recordedBlob=null;
+    recorder=new MediaRecorder(stream);
+    recorder.ondataavailable=ev=>{if(ev.data.size>0)recordChunks.push(ev.data)};
     recorder.onstop=()=>{
+      stream.getTracks().forEach(t=>t.stop());
       recordedBlob=new Blob(recordChunks,{type:recorder.mimeType||"audio/webm"});
       if(previewUrl)URL.revokeObjectURL(previewUrl);
       previewUrl=URL.createObjectURL(recordedBlob);
-      $("voicePreview").src=previewUrl;
-      $("voicePreview").classList.remove("hidden");
-      $("publishVoiceBtn").disabled=false;
-      stream.getTracks().forEach(t=>t.stop());
-      $("voiceStatus").textContent="Ovoz yozildi.";
+      const prev=$("voicePreview");prev.src=previewUrl;prev.classList.remove("hidden");
+      $("publishVoiceBtn").disabled=false;$("voiceStatus").textContent="Yozuv tayyor.";
     };
-    recorder.start();$("startVoiceBtn").disabled=true;$("stopVoiceBtn").disabled=false;
-  }catch{$("voiceStatus").textContent="Mikrofon ruxsati berilmadi."}
+    recorder.start();$("startVoiceBtn").disabled=true;$("stopVoiceBtn").disabled=false;$("voiceStatus").textContent="Yozib olinmoqda...";
+  }catch{toast("Mikrofon ruxsati berilmadi.")}
 };
-$("stopVoiceBtn").onclick=()=>{if(recorder&&recorder.state!=="inactive"){recorder.stop();$("startVoiceBtn").disabled=false;$("stopVoiceBtn").disabled=true}};
+$("stopVoiceBtn").onclick=()=>{recorder?.stop();$("startVoiceBtn").disabled=false;$("stopVoiceBtn").disabled=true};
 $("publishVoiceBtn").onclick=()=>{
-  if(!recordedBlob||recordedBlob.size>3*1024*1024){toast("Fayl 3 MB dan katta.");return}
+  if(!recordedBlob)return;
   const reader=new FileReader();
   reader.onload=()=>{
-    if(!isSafeAudioData(reader.result)){toast("Ovoz formati qo‘llab-quvvatlanmaydi.");return}
-    data.voiceData=reader.result;data.voiceType=recordedBlob.type;
-    if(save()){render();$("voiceStatus").textContent="E’lon qilindi."}
+    const res=String(reader.result||"");
+    if(!isSafeAudioData(res))return toast("Ovoz formati qo‘llab-quvvatlanmaydi.");
+    data.voiceData=res;data.voiceType=recordedBlob.type||"audio/webm";
+    if(save()){renderVoice();toast("Ovozli xabar e’lon qilindi.")}
   };
   reader.readAsDataURL(recordedBlob);
 };
-$("deleteVoiceBtn").onclick=()=>{if(!confirm("Ovozli xabarni o‘chirasizmi?"))return;data.voiceData="";data.voiceType="";save();render();$("voicePreview").classList.add("hidden");$("publishVoiceBtn").disabled=true};
+$("deleteVoiceBtn").onclick=()=>{data.voiceData="";data.voiceType="";save();renderVoice();toast("Ovozli xabar o‘chirildi.")};
 
 $("enableNotifyBtn").onclick=async()=>{
-  if(!("Notification"in window)){toast("Brauzer qo‘llamaydi.");return}
-  const p=await Notification.requestPermission();
-  toast(p==="granted"?"Bildirishnoma ruxsati yoqildi.":"Ruxsat berilmadi.");
+  if(!("Notification"in window))return toast("Bildirishnomalar qo‘llab-quvvatlanmaydi.");
+  const perm=await Notification.requestPermission();
+  toast(perm==="granted"?"Ruxsat berildi.":"Ruxsat berilmadi.");
 };
-$("testNotifyBtn").onclick=async()=>{
-  if(!("Notification"in window)){toast("Brauzer qo‘llamaydi.");return}
-  if(Notification.permission==="default")await Notification.requestPermission();
-  triggerNotification("Xolis Xizmat","Bildirishnoma va ovozli signal ishlayapti.");
+$("testNotifyBtn").onclick=()=>triggerNotification("Xolis Xizmat","Sinov bildirishnomasi ishladi.");
+$("remindersList").onclick=e=>{
+  const btn=e.target.closest("[data-del-rem]");if(!btn)return;
+  reminders=reminders.filter(r=>r.id!==btn.dataset.delRem);saveReminders();renderReminders();
 };
 
-setInterval(checkDueReminders,30000);
-checkDueReminders();
-render();updateAdminUI();
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
+$("settingsBtn").onclick=()=>showPage("profile");
+$("notificationBtn").onclick=()=>{
+  if(getUnreadEventCount()>0){showPage("events");toast("Yangi hasharlar ko‘rsatildi.")}
+  else{showPage("admin");toast("Faol eslatmalar bo‘limi.")}
+};
+
+fillRegionSelects();render();checkDueReminders();setInterval(checkDueReminders,15000);
 </script>
 </body>
 </html>
